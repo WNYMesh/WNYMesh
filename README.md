@@ -24,7 +24,7 @@ Before showing a big change to the public, you can save it to a separate branch.
 | About and Be Ready page text | `src/content/pages/*.md` |
 | Events | `src/content/events/*.md` |
 | Home, Network, Get Involved, Contact, Transparency, Donate pages | `src/pages/*.astro` |
-| Form handling (MailerLite, MailerSend) | `netlify/functions/`, `netlify/lib/forms.mjs` |
+| Form handling (MailerLite, Cloudflare Email Service) | `netlify/functions/`, `netlify/lib/forms.mjs` |
 | Downloadable documents (bylaws, etc.) | `public/documents/` |
 | Colors and fonts | `src/styles/global.css` |
 
@@ -38,7 +38,7 @@ All three forms are handled by small Netlify Functions in `netlify/functions/` (
 | Get Involved | `/get-involved/` | Emailed to the form inbox. Added to MailerLite in the Volunteers group, with their interests. Also added to the Newsletter group if they tick "Also send me the newsletter". |
 | Contact | `/contact/` | Emailed to the form inbox. Also added to the Newsletter group if they tick "Also send me the newsletter". |
 
-Form emails come from MailerSend (MailerLite's sister service for one-off emails). Hit **Reply** to answer the person directly.
+Form emails, registration confirmations and donation receipts are sent through **Cloudflare Email Service** (Email Sending). MailerLite is only for the newsletter and volunteer lists. Hit **Reply** to answer the person directly.
 
 ### Settings
 
@@ -49,9 +49,10 @@ Set these in **Netlify → Site configuration → Environment variables**. Each 
 | `MAILERLITE_API_KEY` | MailerLite API key (**Integrations → API**). Secret. |
 | `MAILERLITE_NEWSLETTER_GROUP_ID` | ID of the MailerLite **Newsletter** group (open the group; the number is in the address bar). |
 | `MAILERLITE_VOLUNTEERS_GROUP_ID` | ID of the MailerLite **Volunteers** group. |
-| `MAILERSEND_API_KEY` | MailerSend API token (**Integrations → API tokens**, with permission to send email). Secret. |
+| `CLOUDFLARE_ACCOUNT_ID` | The Cloudflare account ID (shown on the account's home page and in the dashboard URL). |
+| `CLOUDFLARE_EMAIL_API_TOKEN` | Cloudflare API token with the **Email Sending: Edit** permission (see "Sending email" below). Secret. |
 | `FORM_INBOX` | Where Contact and Get Involved messages are sent, e.g. `airin@wnymeshcore.org`. Change it here when the shared inbox is ready. No code change needed. |
-| `FORM_FROM` | Address the form emails come from. Must be on a domain verified in MailerSend, e.g. `website@wnymeshcore.org`. It doesn't need to be a real mailbox. |
+| `FORM_FROM` | Address the form emails come from. Must be on a domain onboarded in Cloudflare Email Sending, e.g. `website@wnymeshcore.org`. It doesn't need to be a real mailbox. |
 | `PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile **site key** (see "Spam protection" below). Needs the **Builds** scope as well as Functions, because it goes into the pages. |
 | `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile **secret key**. Secret. Set both Turnstile keys or neither: with only the secret set, every form submission fails. |
 
@@ -59,6 +60,17 @@ In MailerLite:
 - Create a text field named **Interests** under **Subscribers → Fields** so volunteers' interests are saved. Without it, volunteers are still added, just without their interests.
 - Send newsletters to the **Newsletter** group, not to all subscribers, so volunteers who didn't ask for the newsletter don't get it.
 - **Double opt-in for API and integrations** (**Account settings → Subscribe settings**) sends new subscribers a confirmation email.
+
+### Sending email (Cloudflare)
+
+One-time setup in the Cloudflare dashboard:
+1. The sending domain (`wnymeshcore.org`, or whichever domain `FORM_FROM` and `DONATION_FROM` use) must use **Cloudflare DNS**. Email Service doesn't work with outside DNS.
+2. Open **Compute → Email Service → Email Sending → Onboard Domain** and pick that domain. Cloudflare adds the SPF, DKIM and bounce records itself, on a `cf-bounce` subdomain, so the domain's own mail (MX) is untouched. It also adds a DMARC record only if there isn't one. Records take 5 to 15 minutes to go live.
+3. The account needs the **Workers Paid** plan. On the free plan Cloudflare only sends to addresses you've verified, so donors and registrants wouldn't get email. Paid includes 3,000 emails a month, then $0.35 per 1,000.
+4. Create an API token (**My Profile → API Tokens → Create Token → Custom token**) with the account permission **Email Sending: Edit**, limited to the WNYMesh account. Put it in `CLOUDFLARE_EMAIL_API_TOKEN`, and the account ID in `CLOUDFLARE_ACCOUNT_ID`.
+5. Redeploy, then send a test from the Contact form.
+
+Failures are logged under **Netlify → Logs → Functions** as `Email: Cloudflare returned ...`, with a hint for the usual causes (bad token, domain not onboarded, free plan).
 
 ### Spam protection
 
@@ -99,7 +111,7 @@ Open `wnymesh.org/api/guest-list` (or the link in any registration email). Your 
 | --- | --- |
 | `GUEST_LIST_PASSWORD` | Password for the guest list. Pick a long one and share it only with organizers. Secret. |
 
-Registration also uses `MAILERSEND_API_KEY`, `FORM_FROM` and `FORM_INBOX` from the Forms settings above. The guest list is kept in Netlify Blobs, which needs no setup.
+Registration also uses the Cloudflare email settings, `FORM_FROM` and `FORM_INBOX` from the Forms settings above. The guest list is kept in Netlify Blobs, which needs no setup.
 
 ## Developers
 
@@ -122,7 +134,7 @@ WNYMesh is a 501(c)(3). Payouts go to the corporate bank account.
 The **Donate** page (`/donate/`) takes one-time and monthly gifts ($5 to $10,000) through **Stripe Checkout**:
 
 1. `netlify/functions/donate.mjs` creates a Checkout session and sends the donor to Stripe's secure payment page.
-2. When the payment succeeds, Stripe calls `netlify/functions/stripe-webhook.mjs`. It checks Stripe's signature, then emails the donor a tax receipt through MailerSend: amount, date, reference, our EIN, 501(c)(3) status, and "no goods or services were provided". It also sends a short "New donation" note to `FORM_INBOX`. Monthly donors get a receipt every month.
+2. When the payment succeeds, Stripe calls `netlify/functions/stripe-webhook.mjs`. It checks Stripe's signature, then emails the donor a tax receipt through Cloudflare Email Service: amount, date, reference, our EIN, 501(c)(3) status, and "no goods or services were provided". It also sends a short "New donation" note to `FORM_INBOX`. Monthly donors get a receipt every month.
 3. The donor lands on `/donate/thanks/?sid=...&v=...&f=...`. The query string feeds the Google Ads donation conversion (below); the page itself ignores it.
 
 ### Google Ads conversion tracking

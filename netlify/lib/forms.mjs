@@ -117,25 +117,26 @@ export async function addToMailerLite({ email, fields = {}, customFields = {}, g
 }
 
 /**
- * Send one email through MailerSend. Returns true on success. Never throws.
- * `to` and `replyTo` are { email, name? }.
+ * Send one email through Cloudflare Email Service (REST API). Returns true on success. Never throws.
+ * `to` and `replyTo` are { email, name? }. Cloudflare takes reply_to as a bare address, so its name is dropped.
  */
 export async function sendEmail({ to, replyTo, fromName = 'WNYMesh website', fromEmail = env('FORM_FROM'), subject, text, html }) {
-  const apiKey = env('MAILERSEND_API_KEY');
-  const missing = [!apiKey && 'MAILERSEND_API_KEY', !fromEmail && 'FORM_FROM'].filter(Boolean);
+  const accountId = env('CLOUDFLARE_ACCOUNT_ID');
+  const token = env('CLOUDFLARE_EMAIL_API_TOKEN');
+  const missing = [!accountId && 'CLOUDFLARE_ACCOUNT_ID', !token && 'CLOUDFLARE_EMAIL_API_TOKEN', !fromEmail && 'FORM_FROM'].filter(Boolean);
   if (missing.length) {
     console.error(`Email: ${missing.join(', ')} not available to this function. Check scopes and deploy contexts, then redeploy.`);
     return false;
   }
-  const person = (p) => ({ email: p.email, ...(p.name && { name: oneLine(p.name).slice(0, 100) }) });
+  const person = (p) => ({ address: p.email, ...(p.name && { name: oneLine(p.name).slice(0, 100) }) });
   try {
-    const res = await fetch('https://api.mailersend.com/v1/email', {
+    const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/email/sending/send`, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', Accept: 'application/json' },
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
-        from: { email: fromEmail, name: fromName },
+        from: { address: fromEmail, name: fromName },
         to: [person(to)],
-        ...(replyTo?.email && { reply_to: person(replyTo) }),
+        ...(replyTo?.email && { reply_to: replyTo.email }),
         subject: oneLine(subject).slice(0, 150),
         text,
         html,
@@ -143,12 +144,13 @@ export async function sendEmail({ to, replyTo, fromName = 'WNYMesh website', fro
       signal: AbortSignal.timeout(8000),
     });
     if (res.ok) return true;
-    console.error(`Email: MailerSend returned ${res.status}. ${(await res.text()).slice(0, 500)}`);
-    if (res.status === 401) console.error('MailerSend rejected the API key. Check MAILERSEND_API_KEY.');
-    if (res.status === 422) console.error('Check that the from address uses a domain verified in MailerSend.');
+    console.error(`Email: Cloudflare returned ${res.status}. ${(await res.text()).slice(0, 500)}`);
+    if (res.status === 401) console.error('Cloudflare rejected the API token. Check CLOUDFLARE_EMAIL_API_TOKEN.');
+    if (res.status === 403) console.error('Check the token has Email Sending permission, the from domain is onboarded in Email Sending, and the account is on Workers Paid (Free only sends to verified addresses).');
+    if (res.status === 404) console.error('Check CLOUDFLARE_ACCOUNT_ID.');
     return false;
   } catch (err) {
-    console.error(`Email: MailerSend could not be reached (${err.name}).`);
+    console.error(`Email: Cloudflare could not be reached (${err.name}).`);
     return false;
   }
 }
