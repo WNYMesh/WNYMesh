@@ -7,7 +7,8 @@ import { timingSafeEqual, createHash } from 'node:crypto';
 import { env, escapeHtml } from '../lib/forms.mjs';
 import { listRsvps, listRsvpEvents, cleanId } from '../lib/rsvps.mjs';
 
-export const config = { path: '/api/guest-list', method: 'GET' };
+// Slows down password guessing. Each page view can take two requests (the password prompt, then the page).
+export const config = { path: '/api/guest-list', method: 'GET', rateLimit: { windowLimit: 20, windowSize: 60, aggregateBy: ['ip', 'domain'] } };
 
 const PRIVATE = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' };
 

@@ -13,6 +13,9 @@ import site from '../data/site.json';
       <p class="lede" id="problem-email" hidden>
         That email address didn't look quite right. Please check it and try again.
       </p>
+      <p class="lede" id="problem-challenge" hidden>
+        Our spam check didn't go through. It needs JavaScript, so please make sure it's turned on and try again.
+      </p>
       <p>If it keeps happening, email us at <a href={`mailto:${site.email}`}>{site.email}</a> and we'll add you by hand.</p>
     </div>
   </section>
@@ -20,9 +23,10 @@ import site from '../data/site.json';
     <div class="container"><SignupForm heading="Try again" /></div>
   </section>
   <script is:inline>
-    if (new URLSearchParams(location.search).get('reason') === 'email') {
+    const reason = new URLSearchParams(location.search).get('reason');
+    if (reason === 'email' || reason === 'challenge') {
       document.getElementById('problem-general').hidden = true;
-      document.getElementById('problem-email').hidden = false;
+      document.getElementById(`problem-${reason}`).hidden = false;
     }
   </script>
 </BaseLayout>

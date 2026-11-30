@@ -5,6 +5,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EventCard from '../../components/EventCard.astro';
 import FormEnhance from '../../components/FormEnhance.astro';
+import Turnstile from '../../components/Turnstile.astro';
 import { rsvpOpen } from '../../lib/events';
 
 export async function getStaticPaths() {
@@ -49,6 +50,7 @@ const open = rsvpOpen(event);
                   </select>
                 </div>
                 <p class="small">We use your email only to send your confirmation and any updates about this event.</p>
+                <Turnstile />
                 <p class="form-status" role="alert" tabindex="-1" hidden></p>
                 <div><button type="submit" class="btn btn--primary">Register</button></div>
               </form>

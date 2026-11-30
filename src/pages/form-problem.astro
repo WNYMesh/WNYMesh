@@ -11,6 +11,7 @@ import site from '../data/site.json';
       <p class="lede" data-reason="server">Something went wrong on our end and your message wasn't sent.</p>
       <p class="lede" data-reason="email" hidden>That email address didn't look quite right.</p>
       <p class="lede" data-reason="missing" hidden>A required field was empty.</p>
+      <p class="lede" data-reason="challenge" hidden>Our spam check didn't go through. It needs JavaScript, so please make sure it's turned on.</p>
       <p class="lede" data-reason="closed" hidden>Registration for this event is closed.</p>
       <p class="lede" data-reason="full" hidden>There isn't room for that many people. The event is full, or there are fewer spots left than your group needs.</p>
       <p>
@@ -22,7 +23,7 @@ import site from '../data/site.json';
   </section>
   <script is:inline>
     const reason = new URLSearchParams(location.search).get('reason');
-    if (reason === 'email' || reason === 'missing' || reason === 'closed' || reason === 'full') {
+    if (reason === 'email' || reason === 'missing' || reason === 'challenge' || reason === 'closed' || reason === 'full') {
       document.querySelectorAll('[data-reason]').forEach((p) => (p.hidden = p.dataset.reason !== reason));
     }
   </script>

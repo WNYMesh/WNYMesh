@@ -1,0 +1,12 @@
+---
+// Cloudflare Turnstile spam check, placed inside a form. It adds a hidden `cf-turnstile-response`
+// field that the form's function checks (netlify/lib/forms.mjs). Most visitors see nothing; it only
+// shows a checkbox when Cloudflare isn't sure. Off until PUBLIC_TURNSTILE_SITE_KEY is set (README, "Forms").
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+---
+{siteKey && (
+  <>
+    <div class="cf-turnstile" data-sitekey={siteKey} data-appearance="interaction-only"></div>
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  </>
+)}
