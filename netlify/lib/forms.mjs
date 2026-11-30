@@ -23,6 +23,34 @@ export async function readForm(req) {
 /** True when a bot filled the hidden honeypot field. */
 export const isBot = (form) => !!form.one('website');
 
+/**
+ * True when the Cloudflare Turnstile token sent with the form is valid. Never throws.
+ * Skipped (true) when TURNSTILE_SECRET_KEY isn't set. If Cloudflare can't be reached, the form is
+ * let through, so an outage there never loses a real message; the honeypot still applies.
+ */
+export async function passesTurnstile(req, form) {
+  const secret = env('TURNSTILE_SECRET_KEY');
+  if (!secret) return true;
+  const response = form.one('cf-turnstile-response', 2048);
+  if (!response) return false;
+  try {
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      body: new URLSearchParams({ secret, response, remoteip: req.headers.get('x-nf-client-connection-ip') || '' }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) throw new Error(`status ${res.status}`);
+    const data = await res.json();
+    if (data.success === true) return true;
+    console.error(`Turnstile: check failed (${(data['error-codes'] || []).join(', ') || 'no reason given'}).`);
+    if ((data['error-codes'] || []).includes('invalid-input-secret')) console.error('Turnstile rejected the secret key. Check TURNSTILE_SECRET_KEY.');
+    return false;
+  } catch (err) {
+    console.error(`Turnstile: could not be reached (${err.message}); letting the form through.`);
+    return true;
+  }
+}
+
 const wantsJson = (req) => (req.headers.get('accept') || '').includes('application/json');
 
 /** Success: send the browser to a thank-you page. */
@@ -31,7 +59,7 @@ export function done(req, path) {
   return Response.redirect(new URL(path, req.url), 303);
 }
 
-/** Failure: `reason` is 'email' (bad address), 'missing' (required field empty), 'closed' (registration closed), 'full' (no room left), or 'server'. */
+/** Failure: `reason` is 'email' (bad address), 'missing' (required field empty), 'challenge' (spam check failed), 'closed' (registration closed), 'full' (no room left), or 'server'. */
 export function fail(req, reason, fallbackPath) {
   if (wantsJson(req)) return Response.json({ ok: false, reason }, { status: reason === 'server' ? 502 : 400 });
   return Response.redirect(new URL(`${fallbackPath}?reason=${reason}`, req.url), 303);

@@ -52,11 +52,27 @@ Set these in **Netlify → Site configuration → Environment variables**. Each 
 | `MAILERSEND_API_KEY` | MailerSend API token (**Integrations → API tokens**, with permission to send email). Secret. |
 | `FORM_INBOX` | Where Contact and Get Involved messages are sent, e.g. `airin@wnymeshcore.org`. Change it here when the shared inbox is ready. No code change needed. |
 | `FORM_FROM` | Address the form emails come from. Must be on a domain verified in MailerSend, e.g. `website@wnymeshcore.org`. It doesn't need to be a real mailbox. |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile **site key** (see "Spam protection" below). Needs the **Builds** scope as well as Functions, because it goes into the pages. |
+| `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile **secret key**. Secret. Set both Turnstile keys or neither: with only the secret set, every form submission fails. |
 
 In MailerLite:
 - Create a text field named **Interests** under **Subscribers → Fields** so volunteers' interests are saved. Without it, volunteers are still added, just without their interests.
 - Send newsletters to the **Newsletter** group, not to all subscribers, so volunteers who didn't ask for the newsletter don't get it.
 - **Double opt-in for API and integrations** (**Account settings → Subscribe settings**) sends new subscribers a confirmation email.
+
+### Spam protection
+
+Every form has a hidden "leave this empty" field that catches simple bots. The Contact, Get Involved, Stay in the loop and event registration forms also use **Cloudflare Turnstile**, a free check that most visitors never see (it shows a checkbox only when Cloudflare isn't sure). It needs JavaScript, so a visitor with JavaScript turned off can't send these forms; the problem page tells them to turn it on or email us. The Donate form doesn't use it; Stripe protects its own payment page.
+
+To set it up:
+1. In the Cloudflare dashboard, open **Turnstile → Add widget**. Name it `wnymesh.org`, add the hostname `wnymesh.org`, and choose **Managed** mode.
+2. Copy the site key and secret key into the two `TURNSTILE` settings above, for **Production**.
+3. For **Deploy Previews**, use Cloudflare's test keys, which always pass: site key `1x00000000000000000000AA`, secret key `1x0000000000000000000000000000000AA`.
+4. Redeploy.
+
+If Cloudflare can't be reached, forms still go through, so an outage there doesn't lose messages. Failed checks are logged under **Netlify → Logs → Functions** as `Turnstile: check failed`.
+
+Event registration and the guest list also have rate limits (set in their functions): 5 registrations a minute, and 20 guest-list page loads a minute, from any one visitor. Past that, the visitor gets an error for the rest of the minute. Netlify's free plan allows two such limits per site.
 
 ### When something goes wrong
 

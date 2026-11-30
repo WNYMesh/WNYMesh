@@ -1,10 +1,11 @@
 // Event registration form (POST /api/rsvp), shown on the page of each event with `rsvp: true`.
 // Saves the person to the guest list, emails them a confirmation, and lets the form inbox know.
 // The guest list is at /api/guest-list. Settings are listed in the README under "Event registration".
-import { EMAIL, env, readForm, isBot, done, fail, sendEmail, emailInbox, escapeHtml } from '../lib/forms.mjs';
+import { EMAIL, env, readForm, isBot, passesTurnstile, done, fail, sendEmail, emailInbox, escapeHtml } from '../lib/forms.mjs';
 import { saveRsvp, loadEvents, headcount } from '../lib/rsvps.mjs';
 
-export const config = { path: '/api/rsvp', method: 'POST' };
+// Each registration sends an email to the address typed, so limit how fast one visitor can send them.
+export const config = { path: '/api/rsvp', method: 'POST', rateLimit: { windowLimit: 5, windowSize: 60, aggregateBy: ['ip', 'domain'] } };
 
 const PROBLEM = '/form-problem/';
 
@@ -14,6 +15,7 @@ export default async (req) => {
   const eventId = form.one('event', 100);
   const thanks = `/events/registered/?event=${encodeURIComponent(eventId)}`;
   if (isBot(form)) return done(req, thanks);
+  if (!(await passesTurnstile(req, form))) return fail(req, 'challenge', PROBLEM);
 
   const name = form.one('name', 100);
   const email = form.one('email', 254);

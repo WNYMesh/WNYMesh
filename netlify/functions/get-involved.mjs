@@ -2,7 +2,7 @@
 // inbox and adds the person to MailerLite's Volunteers group with their interests. If they
 // ticked "Also send me the newsletter", they join the Newsletter group too.
 // Settings are listed in the README under "Forms".
-import { EMAIL, env, readForm, isBot, done, fail, emailInbox, addToMailerLite } from '../lib/forms.mjs';
+import { EMAIL, env, readForm, isBot, passesTurnstile, done, fail, emailInbox, addToMailerLite } from '../lib/forms.mjs';
 
 export const config = { path: '/api/get-involved', method: 'POST' };
 
@@ -10,6 +10,7 @@ export default async (req) => {
   const form = await readForm(req);
   if (!form) return fail(req, 'server', '/form-problem/');
   if (isBot(form)) return done(req, '/thanks/');
+  if (!(await passesTurnstile(req, form))) return fail(req, 'challenge', '/form-problem/');
 
   const first = form.one('first_name', 100);
   const last = form.one('last_name', 100);

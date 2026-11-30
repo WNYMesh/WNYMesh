@@ -1,6 +1,6 @@
 // "Stay in the loop" signup form (POST /api/subscribe): adds the person to MailerLite.
 // Settings are listed in the README under "Forms".
-import { EMAIL, env, readForm, isBot, done, fail, addToMailerLite } from '../lib/forms.mjs';
+import { EMAIL, env, readForm, isBot, passesTurnstile, done, fail, addToMailerLite } from '../lib/forms.mjs';
 
 export const config = { path: '/api/subscribe', method: 'POST' };
 
@@ -8,6 +8,7 @@ export default async (req) => {
   const form = await readForm(req);
   if (!form) return fail(req, 'server', '/signup-problem/');
   if (isBot(form)) return done(req, '/thanks/subscribed/');
+  if (!(await passesTurnstile(req, form))) return fail(req, 'challenge', '/signup-problem/');
 
   const email = form.one('email', 254);
   if (!EMAIL.test(email)) return fail(req, 'email', '/signup-problem/');

@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import site from '../data/site.json';
 import FormEnhance from '../components/FormEnhance.astro';
+import Turnstile from '../components/Turnstile.astro';
 
 // Split the address so it isn't sitting in the page source for spam bots; a small script rebuilds the link.
 const [emailUser, emailDomain] = site.email.split('@');
@@ -27,6 +28,7 @@ const [emailUser, emailDomain] = site.email.split('@');
             <textarea id="c-message" name="message" maxlength="5000" required></textarea>
           </div>
           <label class="check"><input type="checkbox" name="newsletter" value="yes" /> Also send me the newsletter: occasional updates about events and the network</label>
+          <Turnstile />
           <p class="form-status" role="alert" hidden></p>
           <div><button type="submit" class="btn btn--primary">Send message</button></div>
         </form>
