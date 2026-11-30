@@ -27,6 +27,17 @@ export async function saveRsvp(eventId, entry) {
   }
 }
 
+/** Remove one person's registration. Returns true if the store accepted it. Never throws. */
+export async function deleteRsvp(eventId, email) {
+  try {
+    await store().delete(keyFor(cleanId(eventId), String(email)));
+    return true;
+  } catch (err) {
+    console.error(`Registrations: could not remove (${err.name}: ${err.message}).`);
+    return false;
+  }
+}
+
 /** Every registration for an event, oldest first. Throws if the store can't be read. */
 export async function listRsvps(eventId) {
   const s = store();
