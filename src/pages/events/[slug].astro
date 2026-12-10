@@ -6,7 +6,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import EventCard from '../../components/EventCard.astro';
 import FormEnhance from '../../components/FormEnhance.astro';
 import Turnstile from '../../components/Turnstile.astro';
-import { rsvpOpen } from '../../lib/events';
+import { isPast, rsvpOpen } from '../../lib/events';
 
 export async function getStaticPaths() {
   const events = await getCollection('events', ({ data }) => !data.draft);
@@ -17,6 +17,7 @@ const { event } = Astro.props;
 const { Content } = await render(event);
 const { title, when, rsvp, capacity } = event.data;
 const open = rsvpOpen(event);
+const past = isPast(event);
 ---
 <BaseLayout title={title} description={`${when}. ${event.data.summary}`}>
   <section class="section section--event">
@@ -24,7 +25,9 @@ const open = rsvpOpen(event);
       <p class="back"><a href="/events/">← All events</a></p>
       <EventCard event={event} onPage />
 
-      {rsvp && (
+      {past ? (
+        <p class="past-note">This event has already happened. <a href="/events/">See what's coming up</a>.</p>
+      ) : rsvp && (
         <div class="card" id="register">
           <h2>Register</h2>
           {open ? (
@@ -77,7 +80,8 @@ const open = rsvpOpen(event);
     display: grid;
     gap: 16px;
   }
-  .back {
+  .back,
+  .past-note {
     margin: 0;
   }
   #register {
