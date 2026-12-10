@@ -221,6 +221,10 @@ p {
 }
 
 /* Markdown prose from src/content/pages */
+.prose img {
+  display: block;
+  border-radius: 12px;
+}
 .prose blockquote {
   border-left: 5px solid var(--amber-500);
   background: var(--amber-100);

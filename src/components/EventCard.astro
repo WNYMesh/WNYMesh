@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { eventPath, rsvpOpen, type Event } from '../lib/events';
+import { eventPath, isPast, rsvpOpen, type Event } from '../lib/events';
 
 interface Props {
   event: Event;
@@ -13,6 +13,7 @@ const { event, full = false, onPage = false } = Astro.props;
 const { title, when, location, mapUrl, summary, registrationUrl, price, rsvp } = event.data;
 const page = eventPath(event);
 const open = rsvpOpen(event);
+const past = isPast(event);
 ---
 <article class="card event">
   <div class="icon-badge"><Icon name="calendar" /></div>
@@ -21,11 +22,11 @@ const open = rsvpOpen(event);
     <strong>When:</strong> {when}<br /><strong>Where:</strong> {location}
     {mapUrl && <> (<a href={mapUrl} target="_blank" rel="noopener">map<span class="visually-hidden">, opens in a new tab</span></a>)</>}
     {price && <><br /><strong>Cost:</strong> {price}</>}
-    {rsvp && !price && <><br /><strong>Cost:</strong> Free, registration required</>}
+    {rsvp && !price && !past && <><br /><strong>Cost:</strong> Free, registration required</>}
   </p>
   <p>{summary}</p>
   <div class="event__actions">
-    {registrationUrl && (
+    {registrationUrl && !past && (
       <a class="btn btn--primary" href={registrationUrl} target="_blank" rel="noopener">
         Register<span class="visually-hidden"> for {title} (opens Square checkout in a new tab)</span>
       </a>
@@ -37,7 +38,7 @@ const open = rsvpOpen(event);
     )}
     {!onPage && <a href={page}>Event details</a>}
   </div>
-  {registrationUrl && <p class="small">Payment is handled securely by Square.</p>}
+  {registrationUrl && !past && <p class="small">Payment is handled securely by Square.</p>}
   {full && <div class="prose prose--compact event__details"><slot /></div>}
 </article>
 
