@@ -41,6 +41,129 @@
         }
       ],
       "url": ""
+    },
+    {
+      "name": "WNYMeshCore t-shirt",
+      "price": "$30",
+      "image": "/images/shop/tshirt-black-heather-front.webp",
+      "imageAlt": "Black Heather t-shirt with the WNYMeshCore badge on the left chest",
+      "description": "A soft, lightweight unisex cotton t-shirt with the WNYMeshCore badge on the left chest.",
+      "colors": [
+        "Black Heather",
+        "Navy",
+        "Heather Slate",
+        "White"
+      ],
+      "sizes": "XS to 5XL (Heather Slate comes in XS to 2XL)",
+      "gallery": [
+        {
+          "image": "/images/shop/tshirt-black-heather-front.webp",
+          "label": "Black Heather"
+        },
+        {
+          "image": "/images/shop/tshirt-navy-front.webp",
+          "label": "Navy"
+        },
+        {
+          "image": "/images/shop/tshirt-heather-slate-front.webp",
+          "label": "Heather Slate"
+        },
+        {
+          "image": "/images/shop/tshirt-white-front.webp",
+          "label": "White"
+        },
+        {
+          "image": "/images/shop/tshirt-black-heather-worn.webp",
+          "label": "Black Heather, worn"
+        }
+      ],
+      "url": ""
+    },
+    {
+      "name": "WNY Mesh trucker cap",
+      "price": "$24",
+      "image": "/images/shop/trucker-cap-front.webp",
+      "imageAlt": "Charcoal trucker cap with a black mesh back and WNY MESH embroidered on the front",
+      "description": "A structured six-panel trucker cap with a mesh back and WNY MESH embroidered on the front.",
+      "colors": [
+        "Charcoal with black mesh"
+      ],
+      "sizes": "One size, adjustable",
+      "gallery": [
+        {
+          "image": "/images/shop/trucker-cap-front.webp",
+          "label": "Front"
+        },
+        {
+          "image": "/images/shop/trucker-cap-angle.webp",
+          "label": "Side angle"
+        },
+        {
+          "image": "/images/shop/trucker-cap-back.webp",
+          "label": "Mesh back"
+        },
+        {
+          "image": "/images/shop/trucker-cap-worn.webp",
+          "label": "Worn"
+        }
+      ],
+      "url": ""
+    },
+    {
+      "name": "WNY Mesh distressed dad hat",
+      "price": "$27",
+      "image": "/images/shop/dad-hat-black-front.webp",
+      "imageAlt": "Black distressed dad hat with WNY MESH embroidered on the front",
+      "description": "A low-profile cotton twill dad hat with a lightly distressed brim and WNY MESH embroidered on the front.",
+      "colors": [
+        "Black",
+        "Navy",
+        "Charcoal Grey"
+      ],
+      "sizes": "One size, adjustable strap",
+      "gallery": [
+        {
+          "image": "/images/shop/dad-hat-black-front.webp",
+          "label": "Black"
+        },
+        {
+          "image": "/images/shop/dad-hat-navy-front.webp",
+          "label": "Navy"
+        },
+        {
+          "image": "/images/shop/dad-hat-charcoal-front.webp",
+          "label": "Charcoal Grey"
+        },
+        {
+          "image": "/images/shop/dad-hat-black-worn.webp",
+          "label": "Black, worn"
+        }
+      ],
+      "url": ""
+    },
+    {
+      "name": "WNY Mesh mug",
+      "price": "From $17",
+      "image": "/images/shop/mug-front.webp",
+      "imageAlt": "White glossy mug printed with WNY MESH in navy and blue",
+      "description": "A glossy white ceramic mug printed with WNY MESH. Dishwasher and microwave safe.",
+      "colors": [],
+      "sizes": "11 oz ($17), 15 oz ($20.50), 20 oz ($24.50)",
+      "gallery": [
+        {
+          "image": "/images/shop/mug-front.webp",
+          "label": "Front"
+        },
+        {
+          "image": "/images/shop/mug-handle-right.webp",
+          "label": "Handle side"
+        },
+        {
+          "image": "/images/shop/mug-stacked.webp",
+          "label": "Stacked"
+        }
+      ],
+      "url": ""
     }
   ]
 }
