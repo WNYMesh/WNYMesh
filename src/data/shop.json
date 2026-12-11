@@ -6,7 +6,7 @@
   "shippingNote": "Items are made to order and shipped by our print partner, usually within 1 to 2 weeks. NY sales tax is added at checkout where it applies.",
   "products": [
     {
-      "name": "WNYMeshCore fleece zip-up hoodie",
+      "name": "WNYMesh Zip Hoodie",
       "slug": "hoodie",
       "price": "$55",
       "image": "/images/shop/hoodie-black-front.webp",
@@ -77,12 +77,12 @@
       "url": ""
     },
     {
-      "name": "WNYMeshCore t-shirt",
+      "name": "WNYMesh Embroidered Tee",
       "slug": "t-shirt",
       "price": "$30",
       "image": "/images/shop/tshirt-black-heather-front.webp",
-      "imageAlt": "Black Heather t-shirt with the WNYMeshCore badge on the left chest",
-      "description": "A soft, lightweight unisex cotton t-shirt with the WNYMeshCore badge on the left chest.",
+      "imageAlt": "Black Heather t-shirt with the WNYMeshCore badge embroidered on the left chest",
+      "description": "A soft, lightweight unisex cotton t-shirt with the WNYMeshCore badge embroidered on the left chest.",
       "about": "This t-shirt is everything you've dreamed of and more. It feels soft and lightweight, with the right amount of stretch. It's comfortable and flattering for all.",
       "details": [
         "100% combed and ring-spun cotton (Heather colors contain polyester)",
@@ -151,7 +151,7 @@
       "url": ""
     },
     {
-      "name": "WNY Mesh trucker cap",
+      "name": "WNYMesh Trucker Cap",
       "slug": "trucker-cap",
       "price": "$24",
       "image": "/images/shop/trucker-cap-front.webp",
@@ -209,7 +209,7 @@
       "url": ""
     },
     {
-      "name": "WNY Mesh distressed dad hat",
+      "name": "WNYMesh Dad Hat",
       "slug": "dad-hat",
       "price": "$27",
       "image": "/images/shop/dad-hat-black-front.webp",
@@ -271,7 +271,7 @@
       "url": ""
     },
     {
-      "name": "WNY Mesh mug",
+      "name": "WNYMesh Mug",
       "slug": "mug",
       "price": "From $17",
       "image": "/images/shop/mug-front.webp",
