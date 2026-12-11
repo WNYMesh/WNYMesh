@@ -7,5 +7,5 @@ const shopOpen = shop.open && Boolean(shop.storeUrl);
 export default defineConfig({
   site: 'https://wnymesh.org',
   // Leave the shop out of the sitemap until it opens.
-  integrations: [sitemap({ filter: (page) => shopOpen || !page.endsWith('/shop/') })],
+  integrations: [sitemap({ filter: (page) => shopOpen || !page.includes('/shop/') })],
 });

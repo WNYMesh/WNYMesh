@@ -1,9 +1,10 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/PageHeader.astro';
-import SignupForm from '../components/SignupForm.astro';
-import site from '../data/site.json';
-import shop from '../data/shop.json';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import SignupForm from '../../components/SignupForm.astro';
+import ProductGallery from '../../components/ProductGallery.astro';
+import site from '../../data/site.json';
+import shop from '../../data/shop.json';
 
 // The shop goes live only when "open" is true AND a store address is set in src/data/shop.json.
 // Until then the page shows the products with a "Coming soon" label and no buy links.
@@ -29,21 +30,10 @@ const buyUrl = (url: string) => url || shop.storeUrl;
         {shop.products.map((p) => (
           <li class="card product">
             <div class="product__img">
-              <img class="product__main" src={p.image} alt={p.imageAlt} width="900" height="900" />
-              {p.gallery?.length > 1 && (
-                <ul class="product__thumbs" aria-label="More photos">
-                  {p.gallery.map((g, i) => (
-                    <li>
-                      <a href={g.image} data-alt={`${p.name}, ${g.label}`} aria-current={i === 0 ? 'true' : undefined}>
-                        <img src={g.image} alt={g.label} loading="lazy" width="900" height="900" />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <ProductGallery name={p.name} image={p.image} imageAlt={p.imageAlt} gallery={p.gallery} href={`/shop/${p.slug}/`} />
             </div>
             <div class="product__body">
-              <h2>{p.name}</h2>
+              <h2><a href={`/shop/${p.slug}/`}>{p.name}</a></h2>
               <p class="product__price">{p.price}</p>
               <p>{p.description}</p>
               <dl class="product__opts">
@@ -55,6 +45,7 @@ const buyUrl = (url: string) => url || shop.storeUrl;
               ) : (
                 <span class="btn btn--soft product__soon" aria-disabled="true">Coming soon</span>
               )}
+              <a class="product__more" href={`/shop/${p.slug}/`}>See details and more photos</a>
             </div>
           </li>
         ))}
@@ -76,21 +67,6 @@ const buyUrl = (url: string) => url || shop.storeUrl;
       <div class="container"><SignupForm heading="Hear when the shop opens" /></div>
     </section>
   )}
-  <script>
-    // Clicking a small photo shows it as the main photo. Without JavaScript the link opens the photo.
-    document.querySelectorAll<HTMLAnchorElement>('.product__thumbs a').forEach((a) =>
-      a.addEventListener('click', (e) => {
-        e.preventDefault();
-        const card = a.closest('.product');
-        const main = card?.querySelector<HTMLImageElement>('.product__main');
-        if (!main) return;
-        main.src = a.getAttribute('href') ?? main.src;
-        main.alt = a.dataset.alt ?? main.alt;
-        card?.querySelectorAll('.product__thumbs a').forEach((t) => t.removeAttribute('aria-current'));
-        a.setAttribute('aria-current', 'true');
-      })
-    );
-  </script>
 </BaseLayout>
 
 <style>
@@ -111,34 +87,20 @@ const buyUrl = (url: string) => url || shop.storeUrl;
       grid-template-columns: minmax(240px, 380px) 1fr;
     }
   }
-  .product__img img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--line);
-  }
-  .product__thumbs {
-    list-style: none;
-    margin: 12px 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
-  }
-  .product__thumbs a {
-    display: block;
-    border: 2px solid transparent;
-    border-radius: var(--radius-sm);
-  }
-  .product__thumbs a[aria-current='true'] {
-    border-color: var(--lake-700);
-  }
-  .product__thumbs img {
-    border-width: 0;
-  }
   .product__body h2 {
     margin-top: 0;
+  }
+  .product__body h2 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .product__body h2 a:hover {
+    text-decoration: underline;
+  }
+  .product__more {
+    display: inline-block;
+    margin-left: 16px;
+    font-weight: 700;
   }
   .product__price {
     font-size: 1.5rem;

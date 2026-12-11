@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductGallery from '../../components/ProductGallery.astro';
+import site from '../../data/site.json';
+import shop from '../../data/shop.json';
+
+export function getStaticPaths() {
+  return shop.products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+const { product: p } = Astro.props;
+// Same switch as the Shop page: buy links appear only once the shop is open (see src/data/shop.json).
+const isOpen = shop.open && Boolean(shop.storeUrl);
+const buyUrl = p.url || shop.storeUrl;
+const photos = [...(p.gallery ?? []), ...(p.morePhotos ?? [])];
+---
+<BaseLayout title={`${p.name} | Shop`} description={p.description} noindex={!isOpen}>
+  <section class="section">
+    <div class="container">
+      <p class="crumbs"><a href="/shop/">← Back to the shop</a></p>
+      {!isOpen && (
+        <div class="notice">
+          <p><strong>Coming soon.</strong> {shop.comingSoonNote}</p>
+        </div>
+      )}
+
+      <div class="detail">
+        <ProductGallery name={p.name} image={p.image} imageAlt={p.imageAlt} gallery={photos} eager />
+
+        <div>
+          <h1>{p.name}</h1>
+          <p class="detail__price">{p.price}</p>
+          <p class="lede">{p.description}</p>
+          <dl class="detail__opts">
+            {p.colors?.length > 0 && (<><dt>Colors</dt><dd>{p.colors.join(', ')}</dd></>)}
+            {p.sizes && (<><dt>Sizes</dt><dd>{p.sizes}</dd></>)}
+          </dl>
+          {isOpen ? (
+            <a class="btn btn--primary" href={buyUrl} rel="noopener">Buy on our Square store</a>
+          ) : (
+            <span class="btn btn--soft detail__soon" aria-disabled="true">Coming soon</span>
+          )}
+
+          {p.about && (
+            <>
+              <h2 class="h3">About this item</h2>
+              <p>{p.about}</p>
+            </>
+          )}
+          {p.details?.length > 0 && (
+            <ul class="detail__specs">
+              {p.details.map((line) => <li>{line}</li>)}
+            </ul>
+          )}
+          {p.note && <p class="small"><strong>Note:</strong> {p.note}</p>}
+
+          <p class="small">
+            {isOpen && <>Checkout is handled securely by Square. </>}{shop.shippingNote}
+            Questions? <a href="/contact/">Send us a message</a>.
+          </p>
+          <p class="small">
+            Purchases are not tax-deductible donations. Proceeds support {site.legalName}, a 501(c)(3) nonprofit.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .crumbs {
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+  .detail {
+    display: grid;
+    gap: 32px;
+    align-items: start;
+  }
+  @media (min-width: 860px) {
+    .detail {
+      grid-template-columns: minmax(300px, 1fr) 1fr;
+    }
+  }
+  .detail h1 {
+    margin-top: 0;
+  }
+  .detail__price {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--lake-900);
+  }
+  .detail__opts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 4px 16px;
+    margin: 0 0 1.5em;
+  }
+  .detail__opts dt {
+    font-weight: 800;
+  }
+  .detail__opts dd {
+    margin: 0;
+  }
+  .detail__soon {
+    cursor: default;
+    opacity: 0.75;
+  }
+  .detail__soon:hover {
+    background: transparent;
+    color: var(--lake-700);
+  }
+  .h3 {
+    font-size: 1.3rem;
+    margin-top: 2em;
+  }
+  .detail__specs {
+    margin: 0 0 1.5em;
+    padding-left: 1.2em;
+  }
+  .detail__specs li {
+    margin-bottom: 0.3em;
+  }
+</style>
