@@ -152,5 +152,12 @@ content:
           - { name: imageAlt, label: "Photo description for screen readers", type: string }
           - { name: description, label: Short description, type: text }
           - { name: colors, label: Colors, type: string, list: true }
+          - name: gallery
+            label: "More photos (shown as small pictures under the main photo; click to view)"
+            type: object
+            list: true
+            fields:
+              - { name: image, label: Photo, type: image }
+              - { name: label, label: "What it shows (e.g. Classic Navy)", type: string }
           - { name: sizes, label: "Sizes (e.g. S to 2XL)", type: string }
           - { name: url, label: "Link to this product in the Square store (optional; leave empty to use the store address)", type: string }

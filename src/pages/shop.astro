@@ -29,7 +29,18 @@ const buyUrl = (url: string) => url || shop.storeUrl;
         {shop.products.map((p) => (
           <li class="card product">
             <div class="product__img">
-              <img src={p.image} alt={p.imageAlt} loading="lazy" width="900" height="900" />
+              <img class="product__main" src={p.image} alt={p.imageAlt} width="900" height="900" />
+              {p.gallery?.length > 1 && (
+                <ul class="product__thumbs" aria-label="More photos">
+                  {p.gallery.map((g, i) => (
+                    <li>
+                      <a href={g.image} data-alt={`${p.name}, ${g.label}`} aria-current={i === 0 ? 'true' : undefined}>
+                        <img src={g.image} alt={g.label} loading="lazy" width="900" height="900" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
             <div class="product__body">
               <h2>{p.name}</h2>
@@ -65,6 +76,21 @@ const buyUrl = (url: string) => url || shop.storeUrl;
       <div class="container"><SignupForm heading="Hear when the shop opens" /></div>
     </section>
   )}
+  <script>
+    // Clicking a small photo shows it as the main photo. Without JavaScript the link opens the photo.
+    document.querySelectorAll<HTMLAnchorElement>('.product__thumbs a').forEach((a) =>
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        const card = a.closest('.product');
+        const main = card?.querySelector<HTMLImageElement>('.product__main');
+        if (!main) return;
+        main.src = a.getAttribute('href') ?? main.src;
+        main.alt = a.dataset.alt ?? main.alt;
+        card?.querySelectorAll('.product__thumbs a').forEach((t) => t.removeAttribute('aria-current'));
+        a.setAttribute('aria-current', 'true');
+      })
+    );
+  </script>
 </BaseLayout>
 
 <style>
@@ -91,6 +117,25 @@ const buyUrl = (url: string) => url || shop.storeUrl;
     height: auto;
     border-radius: var(--radius-sm);
     border: 1px solid var(--line);
+  }
+  .product__thumbs {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .product__thumbs a {
+    display: block;
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+  }
+  .product__thumbs a[aria-current='true'] {
+    border-color: var(--lake-700);
+  }
+  .product__thumbs img {
+    border-width: 0;
   }
   .product__body h2 {
     margin-top: 0;

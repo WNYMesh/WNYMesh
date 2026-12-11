@@ -8,11 +8,38 @@
     {
       "name": "WNYMeshCore fleece zip-up hoodie",
       "price": "$55",
-      "image": "/images/shop/wnymeshcore-badge-preview.webp",
-      "imageAlt": "The embroidered WNYMeshCore badge: a hexagon mesh over a radio tower, grain elevators and Lake Erie, above the words WNY MeshCore",
+      "image": "/images/shop/hoodie-black-front.webp",
+      "imageAlt": "Black fleece zip-up hoodie with the WNYMeshCore badge embroidered on the left chest",
       "description": "A soft unisex fleece zip-up hoodie with the WNYMeshCore badge embroidered on the left chest.",
-      "colors": ["Black", "Classic Navy", "Charcoal", "Green"],
+      "colors": [
+        "Black",
+        "Classic Navy",
+        "Charcoal Heather",
+        "Alpine Green"
+      ],
       "sizes": "S to 2XL",
+      "gallery": [
+        {
+          "image": "/images/shop/hoodie-black-front.webp",
+          "label": "Black"
+        },
+        {
+          "image": "/images/shop/hoodie-navy-front.webp",
+          "label": "Classic Navy"
+        },
+        {
+          "image": "/images/shop/hoodie-charcoal-front.webp",
+          "label": "Charcoal Heather"
+        },
+        {
+          "image": "/images/shop/hoodie-green-front.webp",
+          "label": "Alpine Green"
+        },
+        {
+          "image": "/images/shop/hoodie-black-worn.webp",
+          "label": "Black, worn"
+        }
+      ],
       "url": ""
     }
   ]
