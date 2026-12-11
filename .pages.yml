@@ -106,6 +106,7 @@ content:
             list: true
             fields:
               - { name: name, label: Product name, type: string, required: true }
+          - { name: slug, label: "Short web address for the product's page (e.g. hoodie makes wnymesh.org/shop/hoodie/). Don't change it after sharing the link.", type: string, required: true }
               - { name: url, label: Referral link, type: string, required: true }
               - { name: note, label: "Short note (who it's good for)", type: text }
               - { name: coupon, label: "Coupon code (optional)", type: string }
@@ -129,3 +130,46 @@ content:
           - { name: tagId, label: "Google tag ID (AW-...)", type: string }
           - { name: donationLabel, label: "Donation conversion label (the part after the slash in send_to; leave empty to turn off)", type: string }
           - { name: signupLabel, label: "Newsletter signup conversion label (leave empty to turn off)", type: string }
+
+  - name: shop
+    label: Shop
+    type: file
+    path: src/data/shop.json
+    format: json
+    fields:
+      - { name: open, label: "Shop is open (shows Buy buttons and adds Shop to the menu). Leave off until the Square store is published and online sales tax is fixed.", type: boolean, default: false }
+      - { name: storeUrl, label: "Square store web address (e.g. https://wnymesh.square.site). Change it here if the store address changes.", type: string }
+      - { name: intro, label: Intro under the page title, type: text }
+      - { name: comingSoonNote, label: Message shown while the shop is closed, type: text }
+      - { name: shippingNote, label: Shipping and tax note, type: text }
+      - name: products
+        label: Products
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Product name, type: string, required: true }
+          - { name: slug, label: "Short web address for the product's page (e.g. hoodie makes wnymesh.org/shop/hoodie/). Don't change it after sharing the link.", type: string, required: true }
+          - { name: price, label: "Price (as it should read, e.g. $55)", type: string, required: true }
+          - { name: image, label: Photo (square works best), type: image }
+          - { name: imageAlt, label: "Photo description for screen readers", type: string }
+          - { name: description, label: Short description (shown on the Shop page), type: text }
+          - { name: about, label: Longer description (shown on the product's own page), type: text }
+          - { name: details, label: "Product details, one per line (fabric, sizes, care)", type: string, list: true }
+          - { name: note, label: Extra note (optional), type: text }
+          - { name: colors, label: Colors, type: string, list: true }
+          - name: gallery
+            label: "More photos (shown as small pictures under the main photo; click to view)"
+            type: object
+            list: true
+            fields:
+              - { name: image, label: Photo, type: image }
+              - { name: label, label: "What it shows (e.g. Classic Navy)", type: string }
+          - name: morePhotos
+            label: "Extra photos (only on the product's own page, e.g. back views)"
+            type: object
+            list: true
+            fields:
+              - { name: image, label: Photo, type: image }
+              - { name: label, label: "What it shows (e.g. Black, back)", type: string }
+          - { name: sizes, label: "Sizes (e.g. S to 2XL)", type: string }
+          - { name: url, label: "Link to this product in the Square store (optional; leave empty to use the store address)", type: string }

@@ -1,0 +1,318 @@
+{
+  "open": false,
+  "storeUrl": "https://wnymesh.square.site",
+  "intro": "Wear the mesh. Every purchase helps pay for solar repeaters, radios and free workshops across Western New York.",
+  "comingSoonNote": "Our online shop is almost ready. Check back soon, or sign up for the newsletter and we'll let you know when it opens.",
+  "shippingNote": "Items are made to order and shipped by our print partner, usually within 1 to 2 weeks. NY sales tax is added at checkout where it applies.",
+  "products": [
+    {
+      "name": "WNYMesh Zip Hoodie",
+      "slug": "hoodie",
+      "price": "$55",
+      "image": "/images/shop/hoodie-black-front.webp",
+      "imageAlt": "Black fleece zip-up hoodie with the WNYMeshCore badge embroidered on the left chest",
+      "description": "A soft unisex fleece zip-up hoodie with the WNYMeshCore badge embroidered on the left chest.",
+      "about": "With its soft, premium quality fleece fabric and jersey-lined hood, this unisex zip-up hoodie will be a cozy addition to your outfit. Pair it with jeans, shorts, a skirt, or a dress to stay warm in style.",
+      "details": [
+        "80% cotton, 20% polyester blend fleece",
+        "Charcoal Heather is 55% cotton, 45% polyester",
+        "100% cotton face",
+        "Fabric weight: 8.5 oz./yd\u00b2 (280 g/m\u00b2)",
+        "Yarn diameter: 20 singles",
+        "Jersey-lined hood",
+        "Split stitch double-needle sewing on all seams",
+        "Twill neck tape",
+        "1 \u00d7 1 ribbing for cuffs and waistband",
+        "Metal eyelets",
+        "Metal kissing zipper",
+        "Blank product sourced from Pakistan"
+      ],
+      "colors": [
+        "Black",
+        "Classic Navy",
+        "Charcoal Heather",
+        "Alpine Green"
+      ],
+      "sizes": "S to 2XL",
+      "gallery": [
+        {
+          "image": "/images/shop/hoodie-black-front.webp",
+          "label": "Black"
+        },
+        {
+          "image": "/images/shop/hoodie-navy-front.webp",
+          "label": "Classic Navy"
+        },
+        {
+          "image": "/images/shop/hoodie-charcoal-front.webp",
+          "label": "Charcoal Heather"
+        },
+        {
+          "image": "/images/shop/hoodie-green-front.webp",
+          "label": "Alpine Green"
+        },
+        {
+          "image": "/images/shop/hoodie-black-worn.webp",
+          "label": "Black, worn"
+        }
+      ],
+      "morePhotos": [
+        {
+          "image": "/images/shop/hoodie-black-back.webp",
+          "label": "Black, back"
+        },
+        {
+          "image": "/images/shop/hoodie-navy-back.webp",
+          "label": "Classic Navy, back"
+        },
+        {
+          "image": "/images/shop/hoodie-charcoal-back.webp",
+          "label": "Charcoal Heather, back"
+        },
+        {
+          "image": "/images/shop/hoodie-green-back.webp",
+          "label": "Alpine Green, back"
+        }
+      ],
+      "url": ""
+    },
+    {
+      "name": "WNYMesh Embroidered Tee",
+      "slug": "t-shirt",
+      "price": "$30",
+      "image": "/images/shop/tshirt-black-heather-front.webp",
+      "imageAlt": "Black Heather t-shirt with the WNYMeshCore badge embroidered on the left chest",
+      "description": "A soft, lightweight unisex cotton t-shirt with the WNYMeshCore badge embroidered on the left chest.",
+      "about": "This t-shirt is everything you've dreamed of and more. It feels soft and lightweight, with the right amount of stretch. It's comfortable and flattering for all.",
+      "details": [
+        "100% combed and ring-spun cotton (Heather colors contain polyester)",
+        "Fabric weight: 4.2 oz./yd.\u00b2 (142 g/m\u00b2)",
+        "Pre-shrunk fabric",
+        "Side-seamed construction",
+        "Shoulder-to-shoulder taping",
+        "Blank product sourced from Nicaragua, Mexico, Honduras, or the US"
+      ],
+      "colors": [
+        "Black Heather",
+        "Navy",
+        "Heather Slate",
+        "White"
+      ],
+      "sizes": "XS to 5XL (Heather Slate comes in XS to 2XL)",
+      "gallery": [
+        {
+          "image": "/images/shop/tshirt-black-heather-front.webp",
+          "label": "Black Heather"
+        },
+        {
+          "image": "/images/shop/tshirt-navy-front.webp",
+          "label": "Navy"
+        },
+        {
+          "image": "/images/shop/tshirt-heather-slate-front.webp",
+          "label": "Heather Slate"
+        },
+        {
+          "image": "/images/shop/tshirt-white-front.webp",
+          "label": "White"
+        },
+        {
+          "image": "/images/shop/tshirt-black-heather-worn.webp",
+          "label": "Black Heather, worn"
+        }
+      ],
+      "note": "The fabric is slightly sheer and may look see-through, especially in lighter colors or certain lighting.",
+      "morePhotos": [
+        {
+          "image": "/images/shop/tshirt-black-heather-back.webp",
+          "label": "Black Heather, back"
+        },
+        {
+          "image": "/images/shop/tshirt-navy-back.webp",
+          "label": "Navy, back"
+        },
+        {
+          "image": "/images/shop/tshirt-heather-slate-back.webp",
+          "label": "Heather Slate, back"
+        },
+        {
+          "image": "/images/shop/tshirt-white-back.webp",
+          "label": "White, back"
+        },
+        {
+          "image": "/images/shop/tshirt-navy-worn.webp",
+          "label": "Navy, worn"
+        },
+        {
+          "image": "/images/shop/tshirt-heather-slate-worn.webp",
+          "label": "Heather Slate, worn"
+        }
+      ],
+      "url": ""
+    },
+    {
+      "name": "WNYMesh Trucker Cap",
+      "slug": "trucker-cap",
+      "price": "$24",
+      "image": "/images/shop/trucker-cap-front.webp",
+      "imageAlt": "Charcoal trucker cap with a black mesh back and WNY MESH embroidered on the front",
+      "description": "A structured six-panel trucker cap with a mesh back and WNY MESH embroidered on the front.",
+      "about": "This six-panel trucker cap with a mesh back will be a comfy and classic choice for a perfect day in the sun.",
+      "details": [
+        "Fabric composition may vary depending on the color and available stock: 60% cotton, 40% polyester, or 74% polyester, 26% cotton.",
+        "Mid-profile cap with a low-profile embroidery area",
+        "Structured, six-panel cap",
+        "3.5\u2033 crown (8.9 cm)",
+        "Hard buckram front panels",
+        "Mesh back",
+        "Permacurv\u00ae visor, matching undervisor",
+        "Plastic adjustable closure",
+        "Head circumference: 21\u215d\u2033\u201323\u215d\u2033 (54.9 cm\u201360 cm)",
+        "Blank product sourced from Vietnam or Bangladesh"
+      ],
+      "colors": [
+        "Charcoal with black mesh"
+      ],
+      "sizes": "One size, adjustable",
+      "gallery": [
+        {
+          "image": "/images/shop/trucker-cap-front.webp",
+          "label": "Front"
+        },
+        {
+          "image": "/images/shop/trucker-cap-angle.webp",
+          "label": "Side angle"
+        },
+        {
+          "image": "/images/shop/trucker-cap-back.webp",
+          "label": "Mesh back"
+        },
+        {
+          "image": "/images/shop/trucker-cap-worn.webp",
+          "label": "Worn"
+        }
+      ],
+      "morePhotos": [
+        {
+          "image": "/images/shop/trucker-cap-left.webp",
+          "label": "Left side"
+        },
+        {
+          "image": "/images/shop/trucker-cap-right-angle.webp",
+          "label": "Right angle"
+        },
+        {
+          "image": "/images/shop/trucker-cap-worn-2.webp",
+          "label": "Worn, side"
+        }
+      ],
+      "url": ""
+    },
+    {
+      "name": "WNYMesh Dad Hat",
+      "slug": "dad-hat",
+      "price": "$27",
+      "image": "/images/shop/dad-hat-black-front.webp",
+      "imageAlt": "Black distressed dad hat with WNY MESH embroidered on the front",
+      "description": "A low-profile cotton twill dad hat with a lightly distressed brim and WNY MESH embroidered on the front.",
+      "about": "Expand your headwear collection with this fashionable dad hat. With a slightly distressed brim and crown fabric, it\u2019ll add just the right amount of edge to your look. For a quick and easy outfit pair it with slacks, your favorite jeans, and a sports tee.",
+      "details": [
+        "100% pre-shrunk cotton twill",
+        "Soft crown",
+        "6 sewn eyelets",
+        "6 stitched rows on the brim",
+        "6-panel unstructured cap with a low profile",
+        "Seamed front panel without buckram",
+        "Adjustable hook and loop closure",
+        "Blank product sourced from China"
+      ],
+      "colors": [
+        "Black",
+        "Navy",
+        "Charcoal Grey"
+      ],
+      "sizes": "One size, adjustable strap",
+      "gallery": [
+        {
+          "image": "/images/shop/dad-hat-black-front.webp",
+          "label": "Black"
+        },
+        {
+          "image": "/images/shop/dad-hat-navy-front.webp",
+          "label": "Navy"
+        },
+        {
+          "image": "/images/shop/dad-hat-charcoal-front.webp",
+          "label": "Charcoal Grey"
+        },
+        {
+          "image": "/images/shop/dad-hat-black-worn.webp",
+          "label": "Black, worn"
+        }
+      ],
+      "morePhotos": [
+        {
+          "image": "/images/shop/dad-hat-black-angle.webp",
+          "label": "Black, angle"
+        },
+        {
+          "image": "/images/shop/dad-hat-navy-angle.webp",
+          "label": "Navy, angle"
+        },
+        {
+          "image": "/images/shop/dad-hat-charcoal-angle.webp",
+          "label": "Charcoal Grey, angle"
+        },
+        {
+          "image": "/images/shop/dad-hat-black-back.webp",
+          "label": "Black, back"
+        }
+      ],
+      "url": ""
+    },
+    {
+      "name": "WNYMesh Mug",
+      "slug": "mug",
+      "price": "From $17",
+      "image": "/images/shop/mug-front.webp",
+      "imageAlt": "White glossy mug printed with WNY MESH in navy and blue",
+      "description": "A glossy white ceramic mug printed with WNY MESH. Dishwasher and microwave safe.",
+      "about": "Whether you're drinking your morning coffee, evening tea, or something in between\u2014this mug's for you! It's sturdy and glossy with a vivid print that'll withstand the microwave and dishwasher.",
+      "details": [
+        "Ceramic",
+        "11 oz mug dimensions: 3.8\u2033 (9.6 cm) in height, 3.2\u2033 (8.2 cm) in diameter",
+        "15 oz mug dimensions: 4.7\u2033 (11.9 cm) in height, 3.3\u2033 (8.5 cm) in diameter",
+        "20 oz mug dimensions: 4.3\u2033 (10.9 cm) in height, 3.7\u2033 (9.3 cm) in diameter",
+        "Dishwasher and microwave safe",
+        "Blank product sourced from China"
+      ],
+      "colors": [],
+      "sizes": "11 oz ($17), 15 oz ($20.50), 20 oz ($24.50)",
+      "gallery": [
+        {
+          "image": "/images/shop/mug-front.webp",
+          "label": "Front"
+        },
+        {
+          "image": "/images/shop/mug-handle-right.webp",
+          "label": "Handle side"
+        },
+        {
+          "image": "/images/shop/mug-stacked.webp",
+          "label": "Stacked"
+        }
+      ],
+      "morePhotos": [
+        {
+          "image": "/images/shop/mug-handle-left.webp",
+          "label": "Handle on the left"
+        },
+        {
+          "image": "/images/shop/mug-tall.webp",
+          "label": "15 oz"
+        }
+      ],
+      "url": ""
+    }
+  ]
+}
