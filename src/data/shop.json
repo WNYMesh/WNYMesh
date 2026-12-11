@@ -1,0 +1,19 @@
+{
+  "open": false,
+  "storeUrl": "",
+  "intro": "Wear the mesh. Every purchase helps pay for solar repeaters, radios and free workshops across Western New York.",
+  "comingSoonNote": "Our online shop is almost ready. Check back soon, or sign up for the newsletter and we'll let you know when it opens.",
+  "shippingNote": "Items are made to order and shipped by our print partner, usually within 1 to 2 weeks. NY sales tax is added at checkout where it applies.",
+  "products": [
+    {
+      "name": "WNYMeshCore fleece zip-up hoodie",
+      "price": "$55",
+      "image": "/images/shop/wnymeshcore-badge-preview.webp",
+      "imageAlt": "The embroidered WNYMeshCore badge: a hexagon mesh over a radio tower, grain elevators and Lake Erie, above the words WNY MeshCore",
+      "description": "A soft unisex fleece zip-up hoodie with the WNYMeshCore badge embroidered on the left chest.",
+      "colors": ["Black", "Classic Navy", "Charcoal", "Green"],
+      "sizes": "S to 2XL",
+      "url": ""
+    }
+  ]
+}

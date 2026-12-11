@@ -129,3 +129,28 @@ content:
           - { name: tagId, label: "Google tag ID (AW-...)", type: string }
           - { name: donationLabel, label: "Donation conversion label (the part after the slash in send_to; leave empty to turn off)", type: string }
           - { name: signupLabel, label: "Newsletter signup conversion label (leave empty to turn off)", type: string }
+
+  - name: shop
+    label: Shop
+    type: file
+    path: src/data/shop.json
+    format: json
+    fields:
+      - { name: open, label: "Shop is open (shows Buy buttons and adds Shop to the menu). Leave off until the Square store is published and online sales tax is fixed.", type: boolean, default: false }
+      - { name: storeUrl, label: "Square store web address (e.g. https://wnymesh.square.site). Change it here if the store address changes.", type: string }
+      - { name: intro, label: Intro under the page title, type: text }
+      - { name: comingSoonNote, label: Message shown while the shop is closed, type: text }
+      - { name: shippingNote, label: Shipping and tax note, type: text }
+      - name: products
+        label: Products
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Product name, type: string, required: true }
+          - { name: price, label: "Price (as it should read, e.g. $55)", type: string, required: true }
+          - { name: image, label: Photo (square works best), type: image }
+          - { name: imageAlt, label: "Photo description for screen readers", type: string }
+          - { name: description, label: Short description, type: text }
+          - { name: colors, label: Colors, type: string, list: true }
+          - { name: sizes, label: "Sizes (e.g. S to 2XL)", type: string }
+          - { name: url, label: "Link to this product in the Square store (optional; leave empty to use the store address)", type: string }

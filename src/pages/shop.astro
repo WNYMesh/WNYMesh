@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SignupForm from '../components/SignupForm.astro';
+import site from '../data/site.json';
+import shop from '../data/shop.json';
+
+// The shop goes live only when "open" is true AND a store address is set in src/data/shop.json.
+// Until then the page shows the products with a "Coming soon" label and no buy links.
+const isOpen = shop.open && Boolean(shop.storeUrl);
+const buyUrl = (url: string) => url || shop.storeUrl;
+---
+<BaseLayout
+  title="Shop"
+  description="WNYMesh merchandise. Every purchase helps fund Western New York's community radio network."
+  noindex={!isOpen}
+>
+  <PageHeader eyebrow="Shop" title="Gear that funds the mesh" intro={shop.intro} />
+
+  <section class="section">
+    <div class="container">
+      {!isOpen && (
+        <div class="notice">
+          <p><strong>Coming soon.</strong> {shop.comingSoonNote}</p>
+        </div>
+      )}
+
+      <ul class="products">
+        {shop.products.map((p) => (
+          <li class="card product">
+            <div class="product__img">
+              <img src={p.image} alt={p.imageAlt} loading="lazy" width="900" height="900" />
+            </div>
+            <div class="product__body">
+              <h2>{p.name}</h2>
+              <p class="product__price">{p.price}</p>
+              <p>{p.description}</p>
+              <dl class="product__opts">
+                {p.colors?.length > 0 && (<><dt>Colors</dt><dd>{p.colors.join(', ')}</dd></>)}
+                {p.sizes && (<><dt>Sizes</dt><dd>{p.sizes}</dd></>)}
+              </dl>
+              {isOpen ? (
+                <a class="btn btn--primary" href={buyUrl(p.url)} rel="noopener">Buy now</a>
+              ) : (
+                <span class="btn btn--soft product__soon" aria-disabled="true">Coming soon</span>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <p class="small">
+        {isOpen && <>Checkout is handled securely by Square. </>}{shop.shippingNote}
+        Questions about an order? <a href="/contact/">Send us a message</a>.
+      </p>
+      <p class="small">
+        Purchases are not tax-deductible donations. Proceeds support {site.legalName}, a 501(c)(3) nonprofit.
+        Want to give directly? <a href="/donate/">Make a donation</a>.
+      </p>
+    </div>
+  </section>
+
+  {!isOpen && (
+    <section class="section section--tint">
+      <div class="container"><SignupForm heading="Hear when the shop opens" /></div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .products {
+    list-style: none;
+    margin: 0 0 28px;
+    padding: 0;
+    display: grid;
+    gap: 24px;
+  }
+  .product {
+    display: grid;
+    gap: 28px;
+    align-items: start;
+  }
+  @media (min-width: 760px) {
+    .product {
+      grid-template-columns: minmax(240px, 380px) 1fr;
+    }
+  }
+  .product__img img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+  }
+  .product__body h2 {
+    margin-top: 0;
+  }
+  .product__price {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--lake-900);
+  }
+  .product__opts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 4px 16px;
+    margin: 0 0 1.5em;
+  }
+  .product__opts dt {
+    font-weight: 800;
+  }
+  .product__opts dd {
+    margin: 0;
+  }
+  .product__soon {
+    cursor: default;
+    opacity: 0.75;
+  }
+  .product__soon:hover {
+    background: transparent;
+    color: var(--lake-700);
+  }
+</style>
