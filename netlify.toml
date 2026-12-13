@@ -24,3 +24,17 @@
   to = "https://wnymesh.org/:splat"
   status = 301
   force = true
+
+# The shop lives on Fourthwall. Send /shop and every page under it there.
+# 302 (temporary) so browsers don't cache it if we bring the page back.
+[[redirects]]
+  from = "/shop"
+  to = "https://shop.wnymesh.org/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/shop/*"
+  to = "https://shop.wnymesh.org/"
+  status = 302
+  force = true
