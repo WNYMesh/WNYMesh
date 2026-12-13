@@ -51,6 +51,12 @@ const isOpen = shop.open && Boolean(shop.storeUrl);
         ))}
       </ul>
 
+      {isOpen && (
+        <p class="shop-all">
+          <a class="btn btn--primary" href={shop.storeUrl} rel="noopener">Browse the full shop</a>
+        </p>
+      )}
+
       <p class="small">
         {isOpen && <>Checkout is handled securely by Fourthwall, our merch partner. </>}{shop.shippingNote}
         Questions about an order? <a href="/contact/">Send us a message</a>.
@@ -118,6 +124,9 @@ const isOpen = shop.open && Boolean(shop.storeUrl);
   }
   .product__opts dd {
     margin: 0;
+  }
+  .shop-all {
+    margin: 0 0 28px;
   }
   .product__soon {
     cursor: default;
