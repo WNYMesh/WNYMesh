@@ -1,0 +1,86 @@
+---
+// Main product photo with small photos underneath. Clicking a small photo shows it as the main one.
+// When "href" is set, the main photo links there (used on the Shop page to open the product's own page).
+interface Props {
+  name: string;
+  image: string;
+  imageAlt: string;
+  gallery?: { image: string; label: string }[];
+  href?: string;
+  eager?: boolean;
+}
+const { name, image, imageAlt, gallery = [], href, eager = false } = Astro.props;
+const Wrap = href ? 'a' : 'div';
+---
+<div class="gallery" data-gallery>
+  <Wrap href={href} class="gallery__link" aria-label={href ? `See details for ${name}` : undefined}>
+    <img class="gallery__main" src={image} alt={imageAlt} width="900" height="900" loading={eager ? 'eager' : 'lazy'} />
+  </Wrap>
+  {gallery.length > 1 && (
+    <ul class="gallery__thumbs" aria-label="More photos">
+      {gallery.map((g, i) => (
+        <li>
+          <a href={g.image} data-alt={`${name}, ${g.label}`} aria-current={i === 0 ? 'true' : undefined} title={g.label}>
+            <img src={g.image} alt={g.label} loading="lazy" width="900" height="900" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</div>
+
+<script>
+  // Without JavaScript, a small photo's link just opens that photo.
+  document.querySelectorAll<HTMLAnchorElement>('[data-gallery] .gallery__thumbs a').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const gallery = a.closest('[data-gallery]');
+      const main = gallery?.querySelector<HTMLImageElement>('.gallery__main');
+      if (!main) return;
+      main.src = a.getAttribute('href') ?? main.src;
+      main.alt = a.dataset.alt ?? main.alt;
+      gallery?.querySelectorAll('.gallery__thumbs a').forEach((t) => t.removeAttribute('aria-current'));
+      a.setAttribute('aria-current', 'true');
+    })
+  );
+</script>
+
+<style>
+  .gallery__main {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+  .gallery__link {
+    display: block;
+    border-radius: var(--radius-sm);
+  }
+  a.gallery__link:hover .gallery__main {
+    border-color: var(--lake-500);
+  }
+  .gallery__thumbs {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .gallery__thumbs a {
+    display: block;
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+  }
+  .gallery__thumbs a[aria-current='true'] {
+    border-color: var(--lake-700);
+  }
+  .gallery__thumbs img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import site from '../data/site.json';
+import shop from '../data/shop.json';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -23,6 +24,7 @@ const year = new Date().getFullYear();
         <li><a href="/news/">News</a></li>
         <li><a href="/get-involved/">Get involved</a></li>
         <li><a href="/partners/">Partners</a></li>
+        {shop.open && shop.storeUrl && <li><a href="/shop/">Shop</a></li>}
         <li><a href="/transparency/">Transparency</a></li>
         <li><a href="/donate/">Donate</a></li>
       </ul>
