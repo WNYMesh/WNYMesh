@@ -137,8 +137,8 @@ content:
     path: src/data/shop.json
     format: json
     fields:
-      - { name: open, label: "Shop is open (shows Buy buttons and adds Shop to the menu). Leave off until the Square store is published and online sales tax is fixed.", type: boolean, default: false }
-      - { name: storeUrl, label: "Square store web address (e.g. https://wnymesh.square.site). Change it here if the store address changes.", type: string }
+      - { name: open, label: "Shop is open (shows Buy buttons and adds Shop to the menu). Leave off until the Fourthwall shop is live.", type: boolean, default: false }
+      - { name: storeUrl, label: "Fourthwall shop web address (https://shop.wnymesh.org). Change it here if the shop address changes.", type: string }
       - { name: intro, label: Intro under the page title, type: text }
       - { name: comingSoonNote, label: Message shown while the shop is closed, type: text }
       - { name: shippingNote, label: Shipping and tax note, type: text }
@@ -172,4 +172,4 @@ content:
               - { name: image, label: Photo, type: image }
               - { name: label, label: "What it shows (e.g. Black, back)", type: string }
           - { name: sizes, label: "Sizes (e.g. S to 2XL)", type: string }
-          - { name: url, label: "Link to this product in the Square store (optional; leave empty to use the store address)", type: string }
+          - { name: url, label: "Link to this product in the Fourthwall shop (e.g. https://shop.wnymesh.org/products/...). Leave empty to show Coming soon for just this product.", type: string }

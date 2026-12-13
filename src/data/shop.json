@@ -1,17 +1,17 @@
 {
   "open": false,
-  "storeUrl": "https://wnymesh.square.site",
+  "storeUrl": "https://shop.wnymesh.org",
   "intro": "Wear the mesh. Every purchase helps pay for solar repeaters, radios and free workshops across Western New York.",
   "comingSoonNote": "Our online shop is almost ready. Check back soon, or sign up for the newsletter and we'll let you know when it opens.",
-  "shippingNote": "Items are made to order and shipped by our print partner, usually within 1 to 2 weeks. NY sales tax is added at checkout where it applies.",
+  "shippingNote": "Items are made to order and shipped by our print partner, usually within 1 to 2 weeks. Sales tax is added at checkout where it applies.",
   "products": [
     {
-      "name": "WNYMesh Zip Hoodie",
+      "name": "WNY MESH Embroidered Zip Hoodie",
       "slug": "hoodie",
       "price": "$55",
       "image": "/images/shop/hoodie-black-front.webp",
-      "imageAlt": "Black fleece zip-up hoodie with the WNYMeshCore badge embroidered on the left chest",
-      "description": "A soft unisex fleece zip-up hoodie with the WNYMeshCore badge embroidered on the left chest.",
+      "imageAlt": "Black fleece zip-up hoodie with WNY MESH embroidered on the left chest",
+      "description": "A soft unisex fleece zip-up hoodie with WNY MESH embroidered on the left chest.",
       "about": "With its soft, premium quality fleece fabric and jersey-lined hood, this unisex zip-up hoodie will be a cozy addition to your outfit. Pair it with jeans, shorts, a skirt, or a dress to stay warm in style.",
       "details": [
         "80% cotton, 20% polyester blend fleece",
@@ -29,11 +29,11 @@
       ],
       "colors": [
         "Black",
-        "Classic Navy",
+        "Navy",
         "Charcoal Heather",
         "Alpine Green"
       ],
-      "sizes": "S to 2XL",
+      "sizes": "S to 2XL (2XL is $57)",
       "gallery": [
         {
           "image": "/images/shop/hoodie-black-front.webp",
@@ -41,7 +41,7 @@
         },
         {
           "image": "/images/shop/hoodie-navy-front.webp",
-          "label": "Classic Navy"
+          "label": "Navy"
         },
         {
           "image": "/images/shop/hoodie-charcoal-front.webp",
@@ -63,7 +63,7 @@
         },
         {
           "image": "/images/shop/hoodie-navy-back.webp",
-          "label": "Classic Navy, back"
+          "label": "Navy, back"
         },
         {
           "image": "/images/shop/hoodie-charcoal-back.webp",
@@ -74,7 +74,7 @@
           "label": "Alpine Green, back"
         }
       ],
-      "url": ""
+      "url": "https://shop.wnymesh.org/products/wny-mesh-embroidered-zip-hoodie"
     },
     {
       "name": "WNYMesh Embroidered Tee",

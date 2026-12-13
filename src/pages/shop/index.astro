@@ -8,8 +8,8 @@ import shop from '../../data/shop.json';
 
 // The shop goes live only when "open" is true AND a store address is set in src/data/shop.json.
 // Until then the page shows the products with a "Coming soon" label and no buy links.
+// Once open, a product gets a Buy button only when its own Fourthwall link (url) is set.
 const isOpen = shop.open && Boolean(shop.storeUrl);
-const buyUrl = (url: string) => url || shop.storeUrl;
 ---
 <BaseLayout
   title="Shop"
@@ -40,8 +40,8 @@ const buyUrl = (url: string) => url || shop.storeUrl;
                 {p.colors?.length > 0 && (<><dt>Colors</dt><dd>{p.colors.join(', ')}</dd></>)}
                 {p.sizes && (<><dt>Sizes</dt><dd>{p.sizes}</dd></>)}
               </dl>
-              {isOpen ? (
-                <a class="btn btn--primary" href={buyUrl(p.url)} rel="noopener">Buy now</a>
+              {isOpen && p.url ? (
+                <a class="btn btn--primary" href={p.url} rel="noopener">Buy now</a>
               ) : (
                 <span class="btn btn--soft product__soon" aria-disabled="true">Coming soon</span>
               )}
@@ -52,7 +52,7 @@ const buyUrl = (url: string) => url || shop.storeUrl;
       </ul>
 
       <p class="small">
-        {isOpen && <>Checkout is handled securely by Square. </>}{shop.shippingNote}
+        {isOpen && <>Checkout is handled securely by Fourthwall, our merch partner. </>}{shop.shippingNote}
         Questions about an order? <a href="/contact/">Send us a message</a>.
       </p>
       <p class="small">

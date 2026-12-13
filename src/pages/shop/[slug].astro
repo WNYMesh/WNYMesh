@@ -11,7 +11,6 @@ export function getStaticPaths() {
 const { product: p } = Astro.props;
 // Same switch as the Shop page: buy links appear only once the shop is open (see src/data/shop.json).
 const isOpen = shop.open && Boolean(shop.storeUrl);
-const buyUrl = p.url || shop.storeUrl;
 const photos = [...(p.gallery ?? []), ...(p.morePhotos ?? [])];
 ---
 <BaseLayout title={`${p.name} | Shop`} description={p.description} noindex={!isOpen}>
@@ -35,8 +34,8 @@ const photos = [...(p.gallery ?? []), ...(p.morePhotos ?? [])];
             {p.colors?.length > 0 && (<><dt>Colors</dt><dd>{p.colors.join(', ')}</dd></>)}
             {p.sizes && (<><dt>Sizes</dt><dd>{p.sizes}</dd></>)}
           </dl>
-          {isOpen ? (
-            <a class="btn btn--primary" href={buyUrl} rel="noopener">Buy on our Square store</a>
+          {isOpen && p.url ? (
+            <a class="btn btn--primary" href={p.url} rel="noopener">Buy now</a>
           ) : (
             <span class="btn btn--soft detail__soon" aria-disabled="true">Coming soon</span>
           )}
@@ -55,7 +54,7 @@ const photos = [...(p.gallery ?? []), ...(p.morePhotos ?? [])];
           {p.note && <p class="small"><strong>Note:</strong> {p.note}</p>}
 
           <p class="small">
-            {isOpen && <>Checkout is handled securely by Square. </>}{shop.shippingNote}
+            {isOpen && <>Checkout is handled securely by Fourthwall, our merch partner. </>}{shop.shippingNote}
             Questions? <a href="/contact/">Send us a message</a>.
           </p>
           <p class="small">
