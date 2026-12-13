@@ -1,0 +1,190 @@
+---
+// The visitor's cart. It's kept in their browser; "Check out" hands it to Fourthwall's
+// checkout on shop.wnymesh.org, which takes payment and adds shipping and sales tax.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { SHOP_URL } from '../../lib/shop';
+---
+<BaseLayout title="Your cart" description="Your WNYMesh shop cart.">
+  <PageHeader eyebrow="Shop" title="Your cart" />
+
+  <section class="section cart-page">
+    <div class="container narrow">
+      <p class="back"><a href="/shop/">← Keep shopping</a></p>
+
+      <div id="cart-empty" class="card cart-empty" hidden>
+        <p>Your cart is empty.</p>
+        <a class="btn btn--primary" href="/shop/">Browse the shop</a>
+      </div>
+
+      <div id="cart" hidden>
+        <ul class="cart-lines" id="cart-lines"></ul>
+        <div class="card cart-summary">
+          <p class="cart-summary__row"><span>Subtotal</span> <strong id="subtotal"></strong></p>
+          <p class="small">Shipping and any sales tax are added at checkout.</p>
+          <a class="btn btn--primary btn--wide" id="checkout" href={SHOP_URL}>Check out</a>
+          <p class="small cart-summary__note">
+            You'll pay on our merch partner Fourthwall's secure checkout at shop.wnymesh.org. They print and ship your order.
+            Purchases are not tax-deductible donations.
+          </p>
+          <p class="small"><button type="button" class="linkish" id="clear">Empty cart</button></p>
+        </div>
+      </div>
+
+      <noscript><p class="notice">The cart needs JavaScript. You can also shop at <a href={SHOP_URL}>shop.wnymesh.org</a>.</p></noscript>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { readCart, setQty, clearCart, cartCheckoutUrl } from '../../scripts/cart';
+
+  const list = document.getElementById('cart-lines')!;
+  const wrap = document.getElementById('cart')!;
+  const empty = document.getElementById('cart-empty')!;
+  const subtotalEl = document.getElementById('subtotal')!;
+  const checkout = document.getElementById('checkout') as HTMLAnchorElement;
+
+  const money = (n: number, currency = 'USD') => new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(n);
+  const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> = {}, ...kids: (Node | string)[]) => {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...kids);
+    return node;
+  };
+
+  function render() {
+    const lines = readCart();
+    empty.hidden = lines.length > 0;
+    wrap.hidden = lines.length === 0;
+    list.replaceChildren(
+      ...lines.map((l) => {
+        const qty = el('select', { ariaLabel: `Quantity of ${l.name}` });
+        for (let i = 1; i <= Math.max(10, l.qty); i++) qty.append(el('option', { value: String(i), selected: i === l.qty }, String(i)));
+        qty.addEventListener('change', () => setQty(l.variantId, Number(qty.value)));
+        const remove = el('button', { type: 'button', className: 'linkish' }, 'Remove');
+        remove.addEventListener('click', () => setQty(l.variantId, 0));
+        const img = l.image ? el('img', { src: l.image, alt: '', width: 88, height: 88, loading: 'lazy' }) : el('span');
+        return el(
+          'li',
+          { className: 'cart-line' },
+          el('a', { href: `/shop/${l.slug}/`, className: 'cart-line__img' }, img),
+          el(
+            'div',
+            { className: 'cart-line__info' },
+            el('a', { href: `/shop/${l.slug}/`, className: 'cart-line__name' }, l.name),
+            l.options ? el('span', { className: 'small' }, l.options) : '',
+            el('span', { className: 'cart-line__controls' }, qty, remove),
+          ),
+          el('strong', { className: 'cart-line__price' }, money(l.price * l.qty, l.currency)),
+        );
+      }),
+    );
+    const subtotal = lines.reduce((s, l) => s + l.price * l.qty, 0);
+    subtotalEl.textContent = money(subtotal, lines[0]?.currency);
+    checkout.href = cartCheckoutUrl();
+  }
+
+  document.getElementById('clear')!.addEventListener('click', () => clearCart());
+  document.addEventListener('cart:change', render);
+  window.addEventListener('storage', render);
+  render();
+</script>
+
+<style>
+  .cart-page {
+    padding-top: clamp(16px, 3vw, 28px);
+  }
+  .back {
+    font-weight: 700;
+  }
+  .cart-empty {
+    text-align: center;
+  }
+  .cart-lines {
+    list-style: none;
+    margin: 0 0 24px;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .cart-lines :global(.cart-line) {
+    display: grid;
+    grid-template-columns: 88px 1fr auto;
+    gap: 16px;
+    align-items: center;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px;
+  }
+  .cart-lines :global(.cart-line__img img) {
+    display: block;
+    width: 88px;
+    height: 88px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background: #f3f1ec;
+  }
+  .cart-lines :global(.cart-line__info) {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .cart-lines :global(.cart-line__name) {
+    font-weight: 800;
+    color: var(--lake-900);
+    text-decoration: none;
+  }
+  .cart-lines :global(.cart-line__controls) {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 6px;
+  }
+  .cart-lines :global(select) {
+    font: inherit;
+    padding: 6px 10px;
+    border: 2px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    min-height: 40px;
+  }
+  .cart-lines :global(.cart-line__price) {
+    color: var(--lake-900);
+  }
+  @media (max-width: 520px) {
+    .cart-lines :global(.cart-line) {
+      grid-template-columns: 64px 1fr;
+    }
+    .cart-lines :global(.cart-line__img img) {
+      width: 64px;
+      height: 64px;
+    }
+    .cart-lines :global(.cart-line__price) {
+      grid-column: 2;
+    }
+  }
+  .cart-summary__row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.25rem;
+    margin-bottom: 4px;
+  }
+  .cart-summary__note {
+    margin-top: 14px;
+  }
+  .btn--wide {
+    width: 100%;
+  }
+  :global(.linkish) {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: var(--lake-700);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    cursor: pointer;
+  }
+</style>

@@ -8,7 +8,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --test netlify/lib/*.test.mjs"
+    "test": "node --test netlify/lib/*.test.mjs src/lib/*.test.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.4",

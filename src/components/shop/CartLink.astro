@@ -1,0 +1,49 @@
+---
+// "Cart (n)" link shown on shop pages. The count is filled in from the browser's cart.
+---
+<a href="/shop/cart/" class="cart-link" data-cart-link data-empty>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2" /><circle cx="9" cy="20" r="1.4" /><circle cx="17" cy="20" r="1.4" /></svg>
+  <span>Cart</span>
+  <span class="cart-link__count" data-cart-count>0</span>
+  <span class="visually-hidden">items</span>
+</a>
+
+<script>
+  import { bindCartCount } from '../../scripts/cart';
+  bindCartCount();
+</script>
+
+<style>
+  .cart-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--line);
+    background: var(--paper);
+    color: var(--lake-900);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .cart-link:hover {
+    border-color: var(--lake-500);
+    color: var(--lake-900);
+  }
+  .cart-link__count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--amber-500);
+    color: var(--lake-900);
+    font-size: 0.9rem;
+  }
+  .cart-link[data-empty] .cart-link__count {
+    background: var(--lake-100);
+    color: var(--ink-soft);
+  }
+</style>

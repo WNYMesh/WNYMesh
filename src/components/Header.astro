@@ -7,6 +7,7 @@ const links = [
   { href: '/be-ready/', label: 'Be Ready' },
   { href: '/events/', label: 'Events' },
   { href: '/get-involved/', label: 'Get Involved' },
+  { href: '/shop/', label: 'Shop' },
   { href: '/contact/', label: 'Contact' },
 ];
 const path = Astro.url.pathname;
@@ -81,6 +82,7 @@ const current = (href: string) => (path.startsWith(href) ? 'page' : undefined);
     color: var(--ink);
     padding: 10px 14px;
     border-radius: 999px;
+    white-space: nowrap;
   }
   nav a:hover {
     background: var(--lake-100);
@@ -134,12 +136,12 @@ const current = (href: string) => (path.startsWith(href) ? 'page' : undefined);
     box-shadow: var(--shadow);
     padding: 8px 20px 16px;
   }
-  @media (max-width: 1039px) {
+  @media (max-width: 1159px) {
     .nav-wide {
       display: none;
     }
   }
-  @media (min-width: 1040px) {
+  @media (min-width: 1160px) {
     .nav-small {
       display: none;
     }

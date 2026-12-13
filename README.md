@@ -160,6 +160,15 @@ In Stripe (**Developers → Webhooks → Add endpoint**), point the webhook at `
 
 To change or cancel someone's monthly gift, find the subscription in the Stripe dashboard (**Customers**, or **Billing → Subscriptions**).
 
+### Merch shop (Fourthwall)
+
+The **Shop** (`/shop/`) shows our merch from **Fourthwall**, which also runs `shop.wnymesh.org`. Visitors browse products, pick a color and size, and fill a cart on wnymesh.org. The cart lives in their browser. **Check out** sends it to Fourthwall's checkout on `shop.wnymesh.org`, which takes payment, adds shipping and sales tax, and has the order printed and shipped. Orders, refunds and returns are all handled in the Fourthwall dashboard, as before.
+
+- Products load from the **Fourthwall Storefront API** when the site is built (`src/lib/fourthwall.mjs`). Add, edit or hide products in Fourthwall, then redeploy the site (or let a Fourthwall webhook trigger a Netlify build hook) to update `/shop/`.
+- Setting (**Netlify → Site configuration → Environment variables**, Builds scope): `FOURTHWALL_STOREFRONT_TOKEN`, from Fourthwall **Settings → For developers → Storefront token**. It's a read-only token meant for public storefronts.
+- Without the token, or if Fourthwall can't be reached during a build, `/shop/` uses the product list in `src/data/shop-fallback.json` and each product links straight to `shop.wnymesh.org`. The build log says `[shop] ... using the fallback product list` when this happens.
+- Bundles aren't shown here; they stay on `shop.wnymesh.org`.
+
 ### Paid event registration (Square)
 
 **Square** handles paid event registration. In the Square Dashboard, create a payment link (**Payments → Payment links → Create link**) for the event, then paste the `https://square.link/u/...` address into the event's **Square payment link** field in Pages CMS. A **Register** button appears on the event. Leave the field empty for free events.

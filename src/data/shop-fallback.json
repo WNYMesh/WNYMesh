@@ -1,0 +1,432 @@
+{
+  "_note": "Fallback product list, used only when FOURTHWALL_STOREFRONT_TOKEN is not set or the Storefront API can't be reached at build time. Captured from the Fourthwall shop on 2026-12-13. Single-color products list no colors.",
+  "products": [
+    {
+      "slug": "wny-mesh-baby-bodysuit-light",
+      "name": "WNY MESH Baby Bodysuit (Light)",
+      "priceFrom": 22,
+      "currency": "USD",
+      "image": "https://cdn.fourthwall.com/customizations/sh_c3eb4089-fd26-4c11-aba6-685d62896267/4169955f-3189-4d41-968e-2f713b9c2cd8.webp",
+      "colors": [
+        {
+          "name": "White",
+          "hex": "#ffffff"
+        },
+        {
+          "name": "Ash",
+          "hex": "#e9e9e9"
+        },
+        {
+          "name": "Pink",
+          "hex": "#ffc9df"
+        }
+      ],
+      "sizes": [
+        "6M",
+        "12M",
+        "18M",
+        "24M"
+      ]
+    },
+    {
+      "slug": "wny-mesh-womens-scoop-neck-tee-light",
+      "name": "WNY MESH Women's Scoop Neck Tee (Light)",
+      "priceFrom": 25,
+      "currency": "USD",
+      "image": "https://cdn.fourthwall.com/customizations/sh_c3eb4089-fd26-4c11-aba6-685d62896267/bef5d01b-8b18-4c54-bf3e-3dc7ddb03b91.webp",
+      "colors": [
+        {
+          "name": "White",
+          "hex": "#f6f6f6"
+        },
+        {
+          "name": "Heather Grey",
+          "hex": "#d6d6d6"
+        },
+        {
+          "name": "Natural Raw"
+        },
+        {
+          "name": "Lavender"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ]
+    },
+    {
+      "slug": "wny-mesh-baby-bodysuit-dark",
+      "name": "WNY MESH Baby Bodysuit (Dark)",
+      "priceFrom": 22,
+      "currency": "USD",
+      "image": "https://cdn.fourthwall.com/customizations/sh_c3eb4089-fd26-4c11-aba6-685d62896267/86a3a02f-062c-4a42-a5cf-4040ddee20b5.webp",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#141414"
+        },
+        {
+          "name": "Royal",
+          "hex": "#253f8d"
+        },
+        {
+          "name": "Vintage Indigo",
+          "hex": "#5a8394"
+        }
+      ],
+      "sizes": [
+        "6M",
+        "12M",
+        "18M",
+        "24M"
+      ]
+    },
+    {
+      "slug": "wny-mesh-womens-scoop-neck-tee",
+      "name": "WNY MESH Women's Scoop Neck Tee",
+      "priceFrom": 25,
+      "currency": "USD",
+      "image": "https://cdn.fourthwall.com/customizations/sh_c3eb4089-fd26-4c11-aba6-685d62896267/89dd4b90-78c1-461b-a741-3c800c2f327d.webp",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#292929"
+        },
+        {
+          "name": "French Navy",
+          "hex": "#201f33"
+        },
+        {
+          "name": "Burgundy"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ]
+    },
+    {
+      "slug": "wny-mesh-long-sleeve-tee",
+      "name": "WNY MESH Long Sleeve Tee",
+      "priceFrom": 28,
+      "currency": "USD",
+      "image": "https://cdn.fourthwall.com/customizations/sh_c3eb4089-fd26-4c11-aba6-685d62896267/eb7a76ce-241c-4f45-98f8-1a68ebaedac7.webp",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#131313"
+        },
+        {
+          "name": "Navy",
+          "hex": "#161324"
+        },
+        {
+          "name": "Dark Grey Heather"
+        },
+        {
+          "name": "Black Heather"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ]
+    },
+    {
+      "slug": "wnymeshcore-full-color-crewneck",
+      "name": "WNYMeshCore Full-Color Crewneck",
+      "priceFrom": 30,
+      "currency": "USD",
+      "image": "https://cdn.fourthwall.com/customizations/sh_c3eb4089-fd26-4c11-aba6-685d62896267/c91b533a-704c-40fa-83c5-ecf94d01fd7d.webp",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#000000"
+        },
+        {
+          "name": "Navy",
+          "hex": "#050c1d"
+        },
+        {
+          "name": "Charcoal"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL",
+        "5XL"
+      ]
+    },
+    {
+      "slug": "wnymeshcore-tote-bag",
+      "name": "WNYMeshCore Tote Bag",
+      "priceFrom": 25,
+      "currency": "USD",
+      "image": "https://cdn.fourthwall.com/customizations/sh_c3eb4089-fd26-4c11-aba6-685d62896267/14c36853-8341-458e-8ff1-0af0deb32a22.webp",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#060606"
+        },
+        {
+          "name": "Oyster",
+          "hex": "#f6ebcd"
+        }
+      ],
+      "sizes": [
+        "One size"
+      ]
+    },
+    {
+      "slug": "wnymeshcore-full-color-tee",
+      "name": "WNYMeshCore Full-Color Tee",
+      "priceFrom": 25,
+      "currency": "USD",
+      "image": "https://cdn.fourthwall.com/customizations/sh_c3eb4089-fd26-4c11-aba6-685d62896267/8ac06412-37a7-4c86-84c5-6f44b714aad4.webp",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#151515"
+        },
+        {
+          "name": "Navy",
+          "hex": "#2f2e3e"
+        },
+        {
+          "name": "Dark Grey Heather"
+        },
+        {
+          "name": "Heather Navy"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL",
+        "5XL"
+      ]
+    },
+    {
+      "slug": "wnymeshcore-full-color-hoodie",
+      "name": "WNYMeshCore Full-Color Hoodie",
+      "priceFrom": 45,
+      "currency": "USD",
+      "image": "https://cdn.fourthwall.com/customizations/sh_c3eb4089-fd26-4c11-aba6-685d62896267/de0b5552-2879-4926-b19d-7831351e45c9.webp",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#242424"
+        },
+        {
+          "name": "Navy",
+          "hex": "#2a3038"
+        },
+        {
+          "name": "Charcoal Heather"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ]
+    },
+    {
+      "slug": "wnymeshcore-badge-sticker",
+      "name": "WNYMeshCore Badge Sticker",
+      "priceFrom": 5,
+      "currency": "USD",
+      "image": "https://cdn.fourthwall.com/customizations/sh_c3eb4089-fd26-4c11-aba6-685d62896267/0644b60a-4f99-4c83-af6f-3cf22eb6e31c.webp",
+      "colors": [],
+      "sizes": [
+        "3\" x 3\"",
+        "4\" x 4\""
+      ]
+    },
+    {
+      "slug": "wnymeshcore-full-color-mug",
+      "name": "WNYMeshCore Full-Color Mug",
+      "priceFrom": 16,
+      "currency": "USD",
+      "image": "https://cdn.fourthwall.com/customizations/sh_c3eb4089-fd26-4c11-aba6-685d62896267/7b76b28c-84cb-4528-92a2-8d65c1055005.webp",
+      "colors": [],
+      "sizes": [
+        "11oz",
+        "15oz"
+      ]
+    },
+    {
+      "slug": "wny-mesh-tee-light",
+      "name": "WNY MESH Tee (Light)",
+      "priceFrom": 25,
+      "currency": "USD",
+      "image": "https://cdn.fourthwall.com/customizations/sh_c3eb4089-fd26-4c11-aba6-685d62896267/d6d80ec8-492e-4d42-9463-fd191d5acdd9.webp",
+      "colors": [
+        {
+          "name": "White",
+          "hex": "#f4f4f4"
+        },
+        {
+          "name": "Athletic Heather",
+          "hex": "#bbbbb9"
+        },
+        {
+          "name": "Ash"
+        },
+        {
+          "name": "Natural"
+        }
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL",
+        "5XL"
+      ]
+    },
+    {
+      "slug": "wny-mesh-embroidered-beanie",
+      "name": "WNY MESH Embroidered Beanie",
+      "priceFrom": 26,
+      "currency": "USD",
+      "image": "https://cdn.fourthwall.com/customizations/sh_c3eb4089-fd26-4c11-aba6-685d62896267/994524c4-82d3-475f-be61-de46ad08ab79.webp",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#000000"
+        },
+        {
+          "name": "Navy",
+          "hex": "#23222e"
+        },
+        {
+          "name": "Dark Grey",
+          "hex": "#2d2a2a"
+        }
+      ],
+      "sizes": [
+        "One size"
+      ]
+    },
+    {
+      "slug": "wny-mesh-embroidered-dad-hat",
+      "name": "WNY MESH Embroidered Dad Hat",
+      "priceFrom": 28,
+      "currency": "USD",
+      "image": "https://cdn.fourthwall.com/customizations/sh_c3eb4089-fd26-4c11-aba6-685d62896267/eab5aae4-4336-4559-8c65-6b9b7da82161.webp",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#000000"
+        },
+        {
+          "name": "Navy",
+          "hex": "#000080"
+        },
+        {
+          "name": "Dark Grey",
+          "hex": "#39353a"
+        },
+        {
+          "name": "Spruce",
+          "hex": "#1a6633"
+        }
+      ],
+      "sizes": [
+        "One size"
+      ]
+    },
+    {
+      "slug": "wny-mesh-mug",
+      "name": "WNY MESH Mug",
+      "priceFrom": 18,
+      "currency": "USD",
+      "image": "https://cdn.fourthwall.com/customizations/sh_c3eb4089-fd26-4c11-aba6-685d62896267/d05e630d-d9ed-4a75-8b5b-63bd8f053029.webp",
+      "colors": [],
+      "sizes": [
+        "11oz",
+        "15oz"
+      ]
+    },
+    {
+      "slug": "wnymeshcore-tee",
+      "name": "WNYMeshCore Tee",
+      "priceFrom": 28,
+      "currency": "USD",
+      "image": "https://cdn.fourthwall.com/customizations/sh_c3eb4089-fd26-4c11-aba6-685d62896267/686e909b-a2c2-4569-8c29-18be9ab293ba.webp",
+      "colors": [],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
+    },
+    {
+      "slug": "wny-mesh-tee",
+      "name": "WNY MESH Tee",
+      "priceFrom": 28,
+      "currency": "USD",
+      "image": "https://cdn.fourthwall.com/customizations/sh_c3eb4089-fd26-4c11-aba6-685d62896267/f6e10683-28e5-444a-b4e0-0479253ef6a1.webp",
+      "colors": [],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL"
+      ]
+    },
+    {
+      "slug": "wny-mesh-embroidered-zip-hoodie",
+      "name": "WNY MESH Embroidered Zip Hoodie",
+      "priceFrom": 55,
+      "currency": "USD",
+      "image": "https://cdn.fourthwall.com/customizations/sh_c3eb4089-fd26-4c11-aba6-685d62896267/29fe495c-cb6b-4801-bdfa-94bb16249b50.webp",
+      "colors": [],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ]
+    }
+  ]
+}

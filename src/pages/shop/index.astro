@@ -1,0 +1,89 @@
+---
+// The WNYMesh merch shop. Products come from Fourthwall (see src/lib/fourthwall.mjs);
+// checkout, payment, sales tax and shipping happen on Fourthwall at shop.wnymesh.org.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Icon from '../../components/Icon.astro';
+import ProductCard from '../../components/shop/ProductCard.astro';
+import CartLink from '../../components/shop/CartLink.astro';
+import { loadShop, SHOP_URL } from '../../lib/shop';
+
+const { products, live } = await loadShop();
+const uses = [
+  { icon: 'sun', title: 'Solar repeaters', text: 'Hardware and batteries for the off-grid backbone that keeps the mesh running.' },
+  { icon: 'book', title: 'Free workshops', text: 'Hands-on trainings that teach neighbors radio, solar and mesh basics.' },
+  { icon: 'heart', title: 'Ready for the next storm', text: "A backup way to message when cell and internet go down. Build it before it's needed." },
+] as const;
+---
+<BaseLayout title="Shop" description="Official WNYMesh merch: tees, hoodies, hats, mugs and more. Every purchase helps fund solar repeaters and free workshops across Western New York.">
+  <PageHeader
+    eyebrow="Shop"
+    title="Gear that funds the mesh"
+    intro="Official WNYMesh merch. Every purchase helps pay for solar repeaters, radios and free workshops across Western New York."
+  />
+
+  <section class="section shop">
+    <div class="container">
+      <div class="shop__bar">
+        <p class="small">{products.length} products · printed to order and shipped by our merch partner</p>
+        {live && <CartLink />}
+      </div>
+      <div class="shop__grid">
+        {products.map((p) => <ProductCard product={p} />)}
+      </div>
+      {!live && (
+        <p class="small shop__more">Choosing a product opens it on <a href={SHOP_URL}>shop.wnymesh.org</a>, where you can pick a size and check out.</p>
+      )}
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <h2>Where your purchase goes</h2>
+      <div class="grid grid--3">
+        {uses.map((u) => (
+          <div class="card">
+            <span class="icon-badge"><Icon name={u.icon} /></span>
+            <h3>{u.title}</h3>
+            <p>{u.text}</p>
+          </div>
+        ))}
+      </div>
+      <p class="shop__fine small">
+        {'WNYMesh Inc. is a 501(c)(3) nonprofit. Purchases are not tax-deductible donations. Want to give directly? '}
+        <a href="/donate/">Make a donation</a>.
+        Checkout, shipping and returns are handled by Fourthwall on shop.wnymesh.org.
+        See <a href={`${SHOP_URL}/pages/returns-faq`}>returns and FAQ</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .shop {
+    padding-top: clamp(24px, 4vw, 40px);
+  }
+  .shop__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .shop__bar p {
+    margin: 0;
+  }
+  .shop__grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+  .shop__more {
+    margin-top: 24px;
+  }
+  .shop__fine {
+    margin: 28px 0 0;
+    max-width: 760px;
+  }
+</style>
