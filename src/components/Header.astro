@@ -1,6 +1,5 @@
 ---
 import Logo from './Logo.astro';
-import shop from '../data/shop.json';
 
 const links = [
   { href: '/about/', label: 'About' },
@@ -8,10 +7,10 @@ const links = [
   { href: '/be-ready/', label: 'Be Ready' },
   { href: '/events/', label: 'Events' },
   { href: '/get-involved/', label: 'Get Involved' },
+  // The shop runs on Fourthwall at shop.wnymesh.org.
+  { href: 'https://shop.wnymesh.org/', label: 'Shop' },
   { href: '/contact/', label: 'Contact' },
 ];
-// The Shop link appears only once the shop is open (see src/data/shop.json).
-if (shop.open && shop.storeUrl) links.splice(5, 0, { href: '/shop/', label: 'Shop' });
 const path = Astro.url.pathname;
 const current = (href: string) => (path.startsWith(href) ? 'page' : undefined);
 ---
